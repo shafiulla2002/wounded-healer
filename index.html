@@ -1610,14 +1610,21 @@ var SETTINGS = {
       err.hidden = true; done.hidden = true;
       var val = function (id) { var el = $(id); return el ? (el.value || '').trim() : ''; };
       var radio = function (name) { var el = intakeForm.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; };
-      if (!val('in-fname') || !val('in-lname') || !val('in-mobile') || !val('in-email')) {
-        err.textContent = 'Please complete your name, mobile phone, and email address.'; err.hidden = false; $('in-fname').focus(); return;
-      }
-      if (!val('in-em-name') || !val('in-em-rel') || !val('in-em-phone')) {
-        err.textContent = 'Please provide your emergency contact name, relationship, and phone number.'; err.hidden = false; $('in-em-name').focus(); return;
-      }
-      if (!val('in-main-issue')) {
-        err.textContent = 'Please describe the main issue or challenge you hope to address in coaching.'; err.hidden = false; $('in-main-issue').focus(); return;
+      var missing = [];
+      if (!val('in-fname')) missing.push({ id: 'in-fname', label: 'First Name' });
+      if (!val('in-lname')) missing.push({ id: 'in-lname', label: 'Last Name' });
+      if (!val('in-mobile')) missing.push({ id: 'in-mobile', label: 'Phone (Mobile)' });
+      if (!val('in-email')) missing.push({ id: 'in-email', label: 'Email Address' });
+      if (!val('in-em-name')) missing.push({ id: 'in-em-name', label: 'Emergency Contact Name' });
+      if (!val('in-em-rel')) missing.push({ id: 'in-em-rel', label: 'Emergency Contact Relationship' });
+      if (!val('in-em-phone')) missing.push({ id: 'in-em-phone', label: 'Emergency Contact Phone' });
+      if (!val('in-main-issue')) missing.push({ id: 'in-main-issue', label: 'Main Issue / Challenge' });
+      if (missing.length) {
+        err.textContent = 'Please complete: ' + missing.map(function (m) { return m.label; }).join(', ') + '.';
+        err.hidden = false;
+        var firstEl = $(missing[0].id);
+        if (firstEl) { firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); firstEl.focus(); }
+        return;
       }
       if (!$('in-ack').checked) {
         err.textContent = 'Please check the Client Acknowledgment box before submitting.'; err.hidden = false; $('in-ack').focus(); return;
