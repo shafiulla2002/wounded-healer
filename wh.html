@@ -1682,18 +1682,44 @@ var SETTINGS = {
         '15-Day Inactivity Policy & Client Acknowledgment: Agreed'
       ];
       var summaryText = lines.join('\n');
-      var mailtoHref = 'mailto:' + (SETTINGS.bookingEmail || 'covsynrg@gmail.com')
-        + '?subject=' + encodeURIComponent('Client Intake Form — ' + val('in-fname') + ' ' + val('in-lname'))
+      var toEmail = SETTINGS.bookingEmail || 'covsynrg@gmail.com';
+      var subject = 'Client Intake Form — ' + val('in-fname') + ' ' + val('in-lname');
+      var gmailHref = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(toEmail)
+        + '&su=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(summaryText);
+      var mailtoBody = summaryText.length > 1500
+        ? 'Please paste the copied Client Intake Form summary below (auto-copied to your clipboard).\n\n' + summaryText.slice(0, 1200) + '\n...'
+        : summaryText;
+      var mailtoHref = 'mailto:' + toEmail
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(mailtoBody);
 
-      done.innerHTML = '<strong>Your intake form is ready to send.</strong><br>Click below to open your email app with the completed form pre-filled, or copy it to send via WhatsApp/email. You can also use <em>Print / Save PDF</em> to keep a copy for yourself.<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a class="btn primary" href="' + mailtoHref + '">Send via Email</a><button class="btn ghost" type="button" id="in-copy-btn">Copy Summary</button></div>';
+      done.innerHTML = '<strong>Your intake form is ready to send to ' + toEmail + '.</strong><br>Use <em>Send via Gmail</em> (works directly in your browser), <em>Open Email App</em>, or <em>Copy Summary</em> to paste into WhatsApp/email.<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a class="btn primary" href="' + gmailHref + '" target="_blank" rel="noopener">Send via Gmail</a><a class="btn ghost" href="' + mailtoHref + '" id="in-mailto-btn">Open Email App</a><button class="btn ghost" type="button" id="in-copy-btn">Copy Summary</button><button class="btn ghost" type="button" id="in-dl-btn">Download (.txt)</button></div>';
       done.hidden = false;
+      var copyText = function (btn, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summaryText).then(function () {
+            if (btn) btn.textContent = label;
+          });
+        }
+      };
+      var mailtoBtn = $('in-mailto-btn');
+      if (mailtoBtn) {
+        mailtoBtn.addEventListener('click', function () { copyText(null, ''); });
+      }
       var copyBtn = $('in-copy-btn');
       if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(summaryText).then(function () { copyBtn.textContent = 'Copied!'; });
-          }
+        copyBtn.addEventListener('click', function () { copyText(copyBtn, 'Copied!'); });
+      }
+      var dlBtn = $('in-dl-btn');
+      if (dlBtn) {
+        dlBtn.addEventListener('click', function () {
+          var blob = new Blob([summaryText], { type: 'text/plain;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'Wounded-Healer-Intake-' + val('in-fname') + '-' + val('in-lname') + '.txt';
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
         });
       }
     });
