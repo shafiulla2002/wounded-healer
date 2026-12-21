@@ -280,6 +280,12 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
   .tc-wrap{padding-block:0}
   .tc-card,.tc-sig-card,.tc-disclaimer{box-shadow:none;break-inside:avoid}
 }
+/* Intake Form */
+.intake-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.intake-radio-row{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:6px}
+.intake-radio-row label{display:inline-flex;align-items:center;gap:7px;font-size:15.5px;color:var(--ink);font-weight:400;cursor:pointer}
+.intake-radio-row input{accent-color:var(--navy);width:17px;height:17px;cursor:pointer}
+.intake-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px}
 
 </style>
 </head>
@@ -626,7 +632,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
         <div class="field" style="max-width:360px;flex:none"><label for="bk-safe">Safest way to contact you</label>
           <select id="bk-safe"><option>Email only</option><option>WhatsApp message</option><option>Phone call</option><option>Do not leave voicemail or messages</option></select></div>
         <div class="field" style="flex:none"><label for="bk-note">Anything you would like me to know first (optional)</label><textarea id="bk-note" rows="3"></textarea></div>
-        <div class="check"><input type="checkbox" id="bk-consent"><label for="bk-consent" style="font-size:15px">I am 18 or older and I have read and agree to the <a href="#terms" style="font-weight:600">Terms &amp; Conditions</a> and [PRIVACY AND CONFIDENTIALITY POLICY].</label></div>
+        <div class="check"><input type="checkbox" id="bk-consent"><label for="bk-consent" style="font-size:15px">I am 18 or older and I have read and agree to the <a href="#terms" style="font-weight:600">Terms &amp; Conditions</a> and <a href="#privacy" style="font-weight:600">Privacy &amp; Confidentiality Policy</a>.</label></div>
       </div>
     </div>
 
@@ -655,7 +661,10 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
       <div class="summary" id="bk-summary"></div>
       <div class="bar"><i id="bk-bar"></i></div>
       <div class="count" id="bk-count"></div>
-      <button class="btn primary" type="button" id="bk-done-btn">Done</button>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <a class="btn ghost" href="#intake">Complete Client Intake Form</a>
+        <button class="btn primary" type="button" id="bk-done-btn">Done</button>
+      </div>
     </div>
   </div>
 </div>
@@ -877,7 +886,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
 
     <div class="tc-card reveal">
       <div class="tc-head"><span class="tc-num">7</span><h2>Termination of Agreement</h2></div>
-      <p>Either party may terminate this Agreement at any time with written notice. The Client remains responsible for any outstanding fees due for sessions already conducted. If the Coach terminates the coaching relationship without cause, unused sessions will be refunded to the Client in full.</p>
+      <p>Either party may terminate this Agreement at any time with written notice. The Client remains responsible for any outstanding fees due for sessions already conducted. If the Coach terminates the coaching relationship without cause, unused sessions will be refunded to the Client in full. Additionally, if more than <strong>15 days</strong> pass without any scheduled sessions or communication, the coaching relationship will be considered inactive and automatically closed (see our <a href="#privacy" style="font-weight:600">Privacy &amp; Confidentiality Policy</a>).</p>
     </div>
 
     <div class="tc-card reveal">
@@ -889,6 +898,285 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
       <div class="tc-head"><span class="tc-num">9</span><h2>Client Access to Terms</h2></div>
       <p>These Terms &amp; Conditions are accessible on this website at any time, and a copy will be provided upon request at the start of the coaching relationship.</p>
     </div>
+  </div>
+</div>
+
+<!-- ===================== PRIVACY & CONFIDENTIALITY POLICY ===================== -->
+<div data-page="privacy" hidden>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">Informed Consent &amp; Privacy</div>
+      <h1 style="font-size:clamp(34px,5vw,56px)">Privacy &amp; Confidentiality Policy</h1>
+      <p class="lead">Informed consent, scope of mental health coaching practice, confidentiality boundaries, and client responsibilities at Wounded Healer.</p>
+    </div>
+  </section>
+
+  <div class="wrap tc-wrap">
+    <div class="tc-disclaimer reveal">
+      <strong>Informed Consent Notice</strong>
+      <p>This Privacy &amp; Confidentiality Policy applies to all coaching sessions and intake communications with <strong>Wounded Healer</strong>. Coaching is intended for emotional well-being, personal growth, and support—it is not a substitute for medical, psychiatric, psychological, or legal advice. Clients are encouraged to seek appropriate clinical or medical care whenever needed.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">1</span><h2>Description of Professional Mental Health Coaching</h2></div>
+      <p>Mental health coaching is a strengths-based, goal-oriented process designed to help individuals improve their emotional well-being, develop effective coping strategies, and achieve personal and professional goals. While coaching may address mental health challenges, it is not therapy, counseling, or medical treatment and does not diagnose or treat mental illnesses. Instead, it focuses on empowering individuals to take control of their lives by improving mindset, building resilience, and creating sustainable habits for a healthier, happier life.</p>
+      <p>As a certified professional mental health coach, Dorca provides support, guidance, and accountability for individuals facing stress, life transitions, and mental well-being challenges, helping clients:</p>
+      <ul class="tc-list">
+        <li>Recognize where they are now and define where they want to be.</li>
+        <li>Set and achieve personal and professional goals that align with mental and emotional wellness.</li>
+        <li>Manage stress and build healthier habits to support long-term well-being.</li>
+        <li>Improve mindset and self-care practices to enhance daily life.</li>
+        <li>Build resilience and personal growth without diagnosing or treating mental health conditions.</li>
+        <li>Enhance relationships and communication skills.</li>
+      </ul>
+      <p>Mental health coaching bridges the gap between personal development and mental well-being, equipping individuals with the tools and support they need to thrive. If a client requires services beyond the scope of coaching, they will be referred to a licensed mental health professional.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">2</span><h2>Coach Credentials &amp; Scope of Practice</h2></div>
+      <p>Dorca has completed professional training and certification in mental health coaching and adheres to ethical guidelines set by the <strong>International Board of Christian Care (IBCC)</strong>, recognized by the <strong>American Association of Christian Counselors (AACC)</strong>. However, she is not a licensed therapist, counselor, psychologist, or psychiatrist.</p>
+      <div class="tc-subgrid">
+        <div class="tc-subbox">
+          <h3>What Mental Health Coaching Focuses On</h3>
+          <ul class="tc-list" style="margin:0;font-size:15.5px">
+            <li>Personal development and self-awareness</li>
+            <li>Managing stress and emotional challenges</li>
+            <li>Building resilience and coping strategies</li>
+            <li>Setting and achieving meaningful goals</li>
+            <li>Enhancing relationships and communication skills</li>
+          </ul>
+        </div>
+        <div class="tc-subbox">
+          <h3>What Mental Health Coaching Does Not Do</h3>
+          <ul class="tc-list" style="margin:0;font-size:15.5px">
+            <li>Provide medical or psychiatric diagnoses</li>
+            <li>Offer crisis intervention or emergency care</li>
+            <li>Replace therapy, counseling, or medical treatment</li>
+            <li>Prescribe or advise on medication</li>
+          </ul>
+        </div>
+      </div>
+      <p>The Coach maintains regular accountability and consults with a licensed mental health professional to ensure ethical and effective practice, operating under the ethical standards of the International Board of Christian Care. The Coach does not provide clinical diagnoses, treatment plans, or therapeutic interventions, and does not act as a substitute for licensed care.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">3</span><h2>Confidentiality, Privacy &amp; Limits</h2></div>
+      <p>Your privacy is highly valued. Sessions and intake records will remain confidential except in the following circumstances:</p>
+      <ul class="tc-list">
+        <li>If you express intent to harm yourself or others.</li>
+        <li>If there is suspected abuse or neglect of a minor, elderly person, or dependent/vulnerable adult.</li>
+        <li>If required by law, court order, or subpoena.</li>
+      </ul>
+      <p>If confidentiality must be broken for safety or legal reasons, reasonable efforts will be made to discuss it with you first when possible.</p>
+      <p>As part of ongoing personal development and professional training, the Coach may use general examples from sessions in coaching education, supervision, or training materials. However, <strong>no personal or personally identifiable information will ever be disclosed</strong>—all references are fully anonymized to protect confidentiality.</p>
+      <p>Reasonable steps are taken to protect your privacy; however, communication by phone, email, text, or video conferencing carries inherent privacy risks, and by using these channels for coaching, you acknowledge and accept those limitations.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">4</span><h2>Client Responsibilities &amp; 15-Day Inactivity Policy</h2></div>
+      <p>By booking a session or submitting the <a href="#intake" style="font-weight:600">Client Intake Form</a>, you acknowledge that:</p>
+      <ul class="tc-list">
+        <li>Mental health coaching is not a substitute for therapy, medical care, or crisis intervention.</li>
+        <li>You take full responsibility for your personal decisions and actions.</li>
+        <li>You will communicate honestly and actively participate in the coaching process.</li>
+        <li>You understand the financial commitment and payment policies outlined in our <a href="#terms" style="font-weight:600">Terms &amp; Conditions</a>.</li>
+        <li>If you consent on the intake form, the Coach may share limited, relevant information with supervisory personnel or referred providers solely for ethical oversight or continuity of care, with your identity protected wherever possible.</li>
+      </ul>
+      <p><strong>15-Day Inactivity Policy:</strong> If more than <strong>15 days</strong> pass without any scheduled sessions or communication, the coaching relationship will be considered inactive and will be automatically closed. You may request to reinitiate coaching later, pending availability.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">5</span><h2>Emergency &amp; Crisis Disclaimer</h2></div>
+      <p>Wounded Healer does not provide emergency or crisis intervention services. If you are experiencing a mental health emergency or immediate safety risk, please contact your local emergency services or a crisis helpline immediately. New clients are also asked to provide an emergency contact on the <a href="#intake" style="font-weight:600">Client Intake Form</a> prior to beginning coaching.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CLIENT INTAKE FORM ===================== -->
+<div data-page="intake" hidden>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">Pre-Coaching Questionnaire</div>
+      <h1 style="font-size:clamp(34px,5vw,56px)">Client Intake Form</h1>
+      <p class="lead">This confidential intake form helps Dorca understand your current situation, background, and coaching goals so she can support you well and confirm whether coaching is the right fit.</p>
+    </div>
+  </section>
+
+  <div class="wrap tc-wrap">
+    <div class="tc-disclaimer reveal">
+      <strong>Purpose &amp; Confidentiality</strong>
+      <p>This form is for informational use in a coaching relationship and does not constitute clinical or medical documentation. Your responses remain confidential within the limits described in our <a href="#privacy" style="font-weight:600">Privacy &amp; Confidentiality Policy</a> and are used only to guide your coaching process.</p>
+    </div>
+
+    <form id="intake-form" class="stack" style="gap:22px" novalidate>
+      <div class="tc-card stack" style="gap:16px">
+        <div class="tc-head"><span class="tc-num">1</span><h2>Personal Information</h2></div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-fname">First Name *</label><input id="in-fname" type="text" required></div>
+          <div class="field"><label for="in-lname">Last Name *</label><input id="in-lname" type="text" required></div>
+          <div class="field"><label for="in-dob">Date of Birth</label><input id="in-dob" type="date"></div>
+          <div class="field"><label for="in-age">Age</label><input id="in-age" type="number" min="18" max="120"></div>
+        </div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-sex">Sex</label><select id="in-sex"><option value="">Select…</option><option>Female</option><option>Male</option><option>Other / Prefer not to say</option></select></div>
+          <div class="field"><label for="in-mobile">Phone (Mobile) *</label><input id="in-mobile" type="tel" required></div>
+          <div class="field"><label for="in-home">Phone (Alternate / Home)</label><input id="in-home" type="tel"></div>
+          <div class="field"><label for="in-email">Email Address *</label><input id="in-email" type="email" required></div>
+        </div>
+        <div class="field"><label for="in-address">Street Address</label><input id="in-address" type="text"></div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-city">City</label><input id="in-city" type="text"></div>
+          <div class="field"><label for="in-state">State / Province</label><input id="in-state" type="text"></div>
+          <div class="field"><label for="in-country">Country</label><input id="in-country" type="text"></div>
+          <div class="field"><label for="in-zip">Postal / Zip Code</label><input id="in-zip" type="text"></div>
+        </div>
+        <div class="field">
+          <label>Preferred Contact Method</label>
+          <div class="intake-radio-row">
+            <label><input type="radio" name="in-contact" value="Phone"> Phone</label>
+            <label><input type="radio" name="in-contact" value="Email" checked> Email</label>
+            <label><input type="radio" name="in-contact" value="Text / WhatsApp"> Text / WhatsApp</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc-card stack" style="gap:16px">
+        <div class="tc-head"><span class="tc-num">2</span><h2>Emergency Contact Information</h2></div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-em-name">Emergency Contact Name *</label><input id="in-em-name" type="text" required></div>
+          <div class="field"><label for="in-em-rel">Relationship *</label><input id="in-em-rel" type="text" required></div>
+          <div class="field"><label for="in-em-phone">Phone Number *</label><input id="in-em-phone" type="tel" required></div>
+          <div class="field"><label for="in-em-loc">Location (City / Country)</label><input id="in-em-loc" type="text"></div>
+        </div>
+      </div>
+
+      <div class="tc-card stack" style="gap:16px">
+        <div class="tc-head"><span class="tc-num">3</span><h2>Marital &amp; Family Status</h2></div>
+        <div class="field">
+          <label>Status</label>
+          <div class="intake-radio-row">
+            <label><input type="radio" name="in-marital" value="Single"> Single</label>
+            <label><input type="radio" name="in-marital" value="Married"> Married</label>
+            <label><input type="radio" name="in-marital" value="Divorced"> Divorced</label>
+            <label><input type="radio" name="in-marital" value="Separated"> Separated</label>
+            <label><input type="radio" name="in-marital" value="Widowed"> Widowed</label>
+          </div>
+        </div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-spouse">If married, spouse's name</label><input id="in-spouse" type="text"></div>
+          <div class="field"><label for="in-spouse-job">Spouse's occupation</label><input id="in-spouse-job" type="text"></div>
+        </div>
+        <div class="field"><label for="in-children">Children (names and ages, if applicable)</label><input id="in-children" type="text"></div>
+      </div>
+
+      <div class="tc-card stack" style="gap:16px">
+        <div class="tc-head"><span class="tc-num">4</span><h2>Education &amp; Occupation</h2></div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-student">Are you a current student?</label><select id="in-student"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
+          <div class="field"><label for="in-school">School name (if applicable)</label><input id="in-school" type="text"></div>
+          <div class="field"><label for="in-edu">Highest degree or years of schooling</label><input id="in-edu" type="text"></div>
+          <div class="field"><label for="in-job">Current occupation</label><input id="in-job" type="text"></div>
+        </div>
+      </div>
+
+      <div class="tc-card stack" style="gap:16px">
+        <div class="tc-head"><span class="tc-num">5</span><h2>Counseling or Coaching History</h2></div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-prev">Have you worked with a counselor or coach before?</label><select id="in-prev"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
+          <div class="field"><label for="in-prev-when">If yes, when and for how long?</label><input id="in-prev-when" type="text"></div>
+        </div>
+        <div class="field"><label for="in-prev-issues">What issues were discussed?</label><textarea id="in-prev-issues" rows="2"></textarea></div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-prev-good">What did you find helpful?</label><textarea id="in-prev-good" rows="2"></textarea></div>
+          <div class="field"><label for="in-prev-bad">What was not helpful?</label><textarea id="in-prev-bad" rows="2"></textarea></div>
+        </div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-under-care">Currently under care of a licensed mental health or medical provider?</label><select id="in-under-care"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
+          <div class="field"><label for="in-care-who">If yes, provider name/role (optional)</label><input id="in-care-who" type="text"></div>
+        </div>
+      </div>
+
+      <div class="tc-card stack" style="gap:16px">
+        <div class="tc-head"><span class="tc-num">6</span><h2>Medical &amp; Risk Screening</h2></div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-med">Any current medical issues the coach should be aware of?</label><select id="in-med"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
+          <div class="field"><label for="in-med-desc">If yes, please explain</label><input id="in-med-desc" type="text"></div>
+        </div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-addict">Ever struggled with any kind of addiction?</label><select id="in-addict"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
+          <div class="field"><label for="in-addict-desc">If yes, please describe</label><input id="in-addict-desc" type="text"></div>
+        </div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-suicide">Ever seriously considered or attempted suicide?</label><select id="in-suicide"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
+          <div class="field"><label for="in-suicide-when">If yes, when?</label><input id="in-suicide-when" type="text"></div>
+        </div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-rx">Currently taking any medications?</label><select id="in-rx"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
+          <div class="field"><label for="in-rx-list">If yes, list medications &amp; purposes</label><input id="in-rx-list" type="text"></div>
+        </div>
+      </div>
+
+      <div class="tc-card stack" style="gap:16px">
+        <div class="tc-head"><span class="tc-num">7</span><h2>Spiritual Background</h2></div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-church">Church affiliation (if applicable)</label><input id="in-church" type="text"></div>
+          <div class="field"><label for="in-attend">How often do you attend?</label><input id="in-attend" type="text"></div>
+        </div>
+        <div class="field"><label for="in-god">How would you describe your relationship with God?</label><textarea id="in-god" rows="2"></textarea></div>
+        <div class="field">
+          <label>Would you like your coach to integrate spiritual or biblical principles into your sessions?</label>
+          <div class="intake-radio-row">
+            <label><input type="radio" name="in-spiritual" value="Yes"> Yes</label>
+            <label><input type="radio" name="in-spiritual" value="No"> No</label>
+            <label><input type="radio" name="in-spiritual" value="Unsure"> Unsure</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc-card stack" style="gap:16px">
+        <div class="tc-head"><span class="tc-num">8</span><h2>Current Coaching Goals</h2></div>
+        <div class="field"><label for="in-main-issue">What is the main issue or challenge you hope to address in coaching? *</label><textarea id="in-main-issue" rows="3" required></textarea></div>
+        <div class="intake-grid">
+          <div class="field">
+            <label for="in-severity">Concern Level</label>
+            <select id="in-severity"><option value="">Select…</option><option>No concern</option><option>Little concern</option><option>Moderate</option><option>Serious</option><option>Very Serious</option></select>
+          </div>
+          <div class="field">
+            <label for="in-frequency">Frequency</label>
+            <select id="in-frequency"><option value="">Select…</option><option>Never</option><option>Rarely</option><option>Sometimes</option><option>Frequently</option><option>Nearly Always</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="in-change">What would you like to change?</label><textarea id="in-change" rows="2"></textarea></div>
+        <div class="field"><label for="in-improve">How would you know if things improved?</label><textarea id="in-improve" rows="2"></textarea></div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-helped">What has helped you in the past?</label><textarea id="in-helped" rows="2"></textarea></div>
+          <div class="field"><label for="in-not-helped">What has not helped?</label><textarea id="in-not-helped" rows="2"></textarea></div>
+        </div>
+        <div class="field"><label for="in-support">What support systems do you currently have?</label><textarea id="in-support" rows="2"></textarea></div>
+      </div>
+
+      <div class="tc-card stack" style="gap:16px">
+        <div class="tc-head"><span class="tc-num">9</span><h2>Referral Readiness &amp; Additional Information</h2></div>
+        <div class="intake-grid">
+          <div class="field"><label for="in-referral">Are you open to being referred to a therapist or medical professional if needed?</label><select id="in-referral"><option value="">Select…</option><option>Yes</option><option>No</option></select></div>
+          <div class="field"><label for="in-referral-no">If no, please explain</label><input id="in-referral-no" type="text"></div>
+        </div>
+        <div class="field"><label for="in-extra">Is there anything else your coach should know to support you effectively?</label><textarea id="in-extra" rows="3"></textarea></div>
+      </div>
+
+      <div class="tc-card stack" style="gap:16px">
+        <div class="tc-head"><span class="tc-num">10</span><h2>Consent, 15-Day Inactivity Notice &amp; Acknowledgment</h2></div>
+        <p style="font-size:15.5px"><strong>Notice of Inactivity-Based Termination:</strong> If more than <strong>15 days</strong> pass without any scheduled sessions or communication, the coaching relationship will be considered inactive and automatically closed. You may request to resume coaching at a later time, pending availability.</p>
+        <div class="check"><input type="checkbox" id="in-share-consent"><label for="in-share-consent" style="font-size:15px">I consent to allow my coach to share limited, relevant information with supervisory personnel or referred providers for the purposes of ethical oversight or continuity of care. My identity will be protected when possible, and only necessary information will be shared.</label></div>
+        <div class="check"><input type="checkbox" id="in-ack"><label for="in-ack" style="font-size:15px"><strong>Client Acknowledgment *:</strong> I affirm that the information provided above is accurate to the best of my knowledge. I have read the <a href="#privacy" style="font-weight:600">Privacy &amp; Confidentiality Policy</a> and <a href="#terms" style="font-weight:600">Terms &amp; Conditions</a>, and I understand this intake form is for a coaching relationship and is not a substitute for clinical diagnosis, therapy, or medical treatment.</label></div>
+        <div class="error" id="in-error" role="alert" hidden></div>
+        <div class="intake-actions">
+          <button class="btn primary" type="submit">Prepare &amp; Submit Intake Form</button>
+          <button class="btn ghost tc-no-print" type="button" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div class="notice" id="in-done" role="status" hidden></div>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -936,13 +1224,13 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
     <div class="fcol">
       <div class="fheading">Please Note</div>
       <div class="fitems">
-        <div>What you share stays private, within the limits explained in our <a class="flink" href="#terms" style="color:var(--gold-2)">Terms &amp; Conditions</a>. Counselling here does not replace emergency or medical care.</div>
+        <div>What you share stays private, within the limits explained in our <a class="flink" href="#privacy" style="color:var(--gold-2)">Privacy &amp; Confidentiality Policy</a> and <a class="flink" href="#terms" style="color:var(--gold-2)">Terms &amp; Conditions</a>. Counselling here does not replace emergency or medical care.</div>
       </div>
     </div>
   </div>
   <div class="fbottom">
     <div class="wrap">
-      <div>© 2026 Wounded Healer. All rights reserved. · <a class="flink" href="#terms" style="color:var(--gold-2)">Terms &amp; Conditions</a></div>
+      <div>© 2026 Wounded Healer. All rights reserved. · <a class="flink" href="#terms" style="color:var(--gold-2)">Terms &amp; Conditions</a> · <a class="flink" href="#privacy" style="color:var(--gold-2)">Privacy &amp; Confidentiality</a> · <a class="flink" href="#intake" style="color:var(--gold-2)">Client Intake Form</a></div>
       <div style="font-size:12.5px;color:#6b7c99">Grounded in faith, care, and compassion</div>
     </div>
   </div>
@@ -1001,13 +1289,17 @@ var SETTINGS = {
   }
 
   // ---------- page switching ----------
-  var pages = ['home', 'services', 'about', 'womens-empowerment', 'terms', 'book'];
+  var pages = ['home', 'services', 'about', 'womens-empowerment', 'terms', 'privacy', 'intake', 'book'];
   function show() {
     var hash = (location.hash || '').slice(1);
     if (hash === 'terms-and-conditions') hash = 'terms';
+    else if (hash === 'privacy-policy' || hash === 'informed-consent') hash = 'privacy';
+    else if (hash === 'client-intake') hash = 'intake';
     if (!hash && location.pathname) {
       if (location.pathname.indexOf('womens-empowerment') >= 0) hash = 'womens-empowerment';
       else if (location.pathname.indexOf('terms') >= 0) hash = 'terms';
+      else if (location.pathname.indexOf('privacy') >= 0) hash = 'privacy';
+      else if (location.pathname.indexOf('intake') >= 0) hash = 'intake';
     }
     if (!hash) hash = 'home';
     var page = pages.indexOf(hash) >= 0 ? hash : 'home';
@@ -1307,6 +1599,103 @@ var SETTINGS = {
       if (e.key === 'Escape') closeLb();
       else if (e.key === 'ArrowLeft') openLb(lbIdx - 1);
       else if (e.key === 'ArrowRight') openLb(lbIdx + 1);
+    });
+  }
+
+  var intakeForm = $('intake-form');
+  if (intakeForm) {
+    intakeForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = $('in-error'), done = $('in-done');
+      err.hidden = true; done.hidden = true;
+      var val = function (id) { var el = $(id); return el ? (el.value || '').trim() : ''; };
+      var radio = function (name) { var el = intakeForm.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; };
+      if (!val('in-fname') || !val('in-lname') || !val('in-mobile') || !val('in-email')) {
+        err.textContent = 'Please complete your name, mobile phone, and email address.'; err.hidden = false; $('in-fname').focus(); return;
+      }
+      if (!val('in-em-name') || !val('in-em-rel') || !val('in-em-phone')) {
+        err.textContent = 'Please provide your emergency contact name, relationship, and phone number.'; err.hidden = false; $('in-em-name').focus(); return;
+      }
+      if (!val('in-main-issue')) {
+        err.textContent = 'Please describe the main issue or challenge you hope to address in coaching.'; err.hidden = false; $('in-main-issue').focus(); return;
+      }
+      if (!$('in-ack').checked) {
+        err.textContent = 'Please check the Client Acknowledgment box before submitting.'; err.hidden = false; $('in-ack').focus(); return;
+      }
+
+      var lines = [
+        'CLIENT INTAKE FORM — WOUNDED HEALER',
+        'Submitted: ' + new Date().toLocaleDateString(),
+        '',
+        '1. PERSONAL INFORMATION',
+        'Name: ' + val('in-fname') + ' ' + val('in-lname'),
+        'DOB / Age / Sex: ' + (val('in-dob') || '-') + ' / ' + (val('in-age') || '-') + ' / ' + (val('in-sex') || '-'),
+        'Mobile: ' + val('in-mobile') + (val('in-home') ? ' | Alt: ' + val('in-home') : ''),
+        'Email: ' + val('in-email'),
+        'Preferred Contact: ' + (radio('in-contact') || 'Email'),
+        'Address: ' + [val('in-address'), val('in-city'), val('in-state'), val('in-country'), val('in-zip')].filter(Boolean).join(', '),
+        '',
+        '2. EMERGENCY CONTACT',
+        'Name: ' + val('in-em-name') + ' (' + val('in-em-rel') + ')',
+        'Phone: ' + val('in-em-phone') + (val('in-em-loc') ? ' | Location: ' + val('in-em-loc') : ''),
+        '',
+        '3. MARITAL & FAMILY STATUS',
+        'Status: ' + (radio('in-marital') || '-'),
+        'Spouse: ' + (val('in-spouse') || '-') + (val('in-spouse-job') ? ' (' + val('in-spouse-job') + ')' : ''),
+        'Children: ' + (val('in-children') || '-'),
+        '',
+        '4. EDUCATION & OCCUPATION',
+        'Student: ' + (val('in-student') || '-') + (val('in-school') ? ' (' + val('in-school') + ')' : ''),
+        'Education: ' + (val('in-edu') || '-') + ' | Occupation: ' + (val('in-job') || '-'),
+        '',
+        '5. COUNSELING / COACHING HISTORY',
+        'Previous Counseling/Coaching: ' + (val('in-prev') || '-') + (val('in-prev-when') ? ' (' + val('in-prev-when') + ')' : ''),
+        'Issues Discussed: ' + (val('in-prev-issues') || '-'),
+        'Helpful: ' + (val('in-prev-good') || '-') + ' | Not Helpful: ' + (val('in-prev-bad') || '-'),
+        'Currently Under Licensed Care: ' + (val('in-under-care') || '-') + (val('in-care-who') ? ' (' + val('in-care-who') + ')' : ''),
+        '',
+        '6. MEDICAL & RISK SCREENING',
+        'Medical Issues: ' + (val('in-med') || '-') + (val('in-med-desc') ? ' — ' + val('in-med-desc') : ''),
+        'Addiction History: ' + (val('in-addict') || '-') + (val('in-addict-desc') ? ' — ' + val('in-addict-desc') : ''),
+        'Suicide History: ' + (val('in-suicide') || '-') + (val('in-suicide-when') ? ' — ' + val('in-suicide-when') : ''),
+        'Medications: ' + (val('in-rx') || '-') + (val('in-rx-list') ? ' — ' + val('in-rx-list') : ''),
+        '',
+        '7. SPIRITUAL BACKGROUND',
+        'Church: ' + (val('in-church') || '-') + ' | Attendance: ' + (val('in-attend') || '-'),
+        'Relationship with God: ' + (val('in-god') || '-'),
+        'Integrate Biblical/Spiritual Principles: ' + (radio('in-spiritual') || '-'),
+        '',
+        '8. CURRENT COACHING GOALS',
+        'Main Issue: ' + val('in-main-issue'),
+        'Concern Level: ' + (val('in-severity') || '-') + ' | Frequency: ' + (val('in-frequency') || '-'),
+        'Desired Change: ' + (val('in-change') || '-'),
+        'How Improvement Looks: ' + (val('in-improve') || '-'),
+        'Helped in Past: ' + (val('in-helped') || '-') + ' | Not Helped: ' + (val('in-not-helped') || '-'),
+        'Support Systems: ' + (val('in-support') || '-'),
+        '',
+        '9. REFERRAL READINESS & ADDITIONAL INFO',
+        'Open to Referral: ' + (val('in-referral') || '-') + (val('in-referral-no') ? ' — ' + val('in-referral-no') : ''),
+        'Additional Notes: ' + (val('in-extra') || '-'),
+        '',
+        '10. CONSENTS & ACKNOWLEDGMENT',
+        'Consent to Share (Oversight/Continuity): ' + ($('in-share-consent').checked ? 'Yes' : 'No'),
+        '15-Day Inactivity Policy & Client Acknowledgment: Agreed'
+      ];
+      var summaryText = lines.join('\n');
+      var mailtoHref = 'mailto:' + (SETTINGS.bookingEmail || 'covsynrg@gmail.com')
+        + '?subject=' + encodeURIComponent('Client Intake Form — ' + val('in-fname') + ' ' + val('in-lname'))
+        + '&body=' + encodeURIComponent(summaryText);
+
+      done.innerHTML = '<strong>Your intake form is ready to send.</strong><br>Click below to open your email app with the completed form pre-filled, or copy it to send via WhatsApp/email. You can also use <em>Print / Save PDF</em> to keep a copy for yourself.<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a class="btn primary" href="' + mailtoHref + '">Send via Email</a><button class="btn ghost" type="button" id="in-copy-btn">Copy Summary</button></div>';
+      done.hidden = false;
+      var copyBtn = $('in-copy-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summaryText).then(function () { copyBtn.textContent = 'Copied!'; });
+          }
+        });
+      }
     });
   }
 
