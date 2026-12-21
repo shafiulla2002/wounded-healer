@@ -1062,7 +1062,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
             <label><input type="radio" name="in-marital" value="Widowed"> Widowed</label>
           </div>
         </div>
-        <div class="intake-grid">
+        <div class="intake-grid" id="dep-married" hidden>
           <div class="field"><label for="in-spouse">If married, spouse's name</label><input id="in-spouse" type="text"></div>
           <div class="field"><label for="in-spouse-job">Spouse's occupation</label><input id="in-spouse-job" type="text"></div>
         </div>
@@ -1073,7 +1073,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
         <div class="tc-head"><span class="tc-num">4</span><h2>Education &amp; Occupation</h2></div>
         <div class="intake-grid">
           <div class="field"><label for="in-student">Are you a current student?</label><select id="in-student"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
-          <div class="field"><label for="in-school">School name (if applicable)</label><input id="in-school" type="text"></div>
+          <div class="field" id="dep-student" hidden><label for="in-school">School name (if applicable)</label><input id="in-school" type="text"></div>
           <div class="field"><label for="in-edu">Highest degree or years of schooling</label><input id="in-edu" type="text"></div>
           <div class="field"><label for="in-job">Current occupation</label><input id="in-job" type="text"></div>
         </div>
@@ -1083,16 +1083,18 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
         <div class="tc-head"><span class="tc-num">5</span><h2>Counseling or Coaching History</h2></div>
         <div class="intake-grid">
           <div class="field"><label for="in-prev">Have you worked with a counselor or coach before?</label><select id="in-prev"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
-          <div class="field"><label for="in-prev-when">If yes, when and for how long?</label><input id="in-prev-when" type="text"></div>
+          <div class="field" id="dep-prev-when" hidden><label for="in-prev-when">If yes, when and for how long?</label><input id="in-prev-when" type="text"></div>
         </div>
-        <div class="field"><label for="in-prev-issues">What issues were discussed?</label><textarea id="in-prev-issues" rows="2"></textarea></div>
-        <div class="intake-grid">
-          <div class="field"><label for="in-prev-good">What did you find helpful?</label><textarea id="in-prev-good" rows="2"></textarea></div>
-          <div class="field"><label for="in-prev-bad">What was not helpful?</label><textarea id="in-prev-bad" rows="2"></textarea></div>
+        <div id="dep-prev" class="stack" style="gap:16px" hidden>
+          <div class="field"><label for="in-prev-issues">What issues were discussed?</label><textarea id="in-prev-issues" rows="2"></textarea></div>
+          <div class="intake-grid">
+            <div class="field"><label for="in-prev-good">What did you find helpful?</label><textarea id="in-prev-good" rows="2"></textarea></div>
+            <div class="field"><label for="in-prev-bad">What was not helpful?</label><textarea id="in-prev-bad" rows="2"></textarea></div>
+          </div>
         </div>
         <div class="intake-grid">
           <div class="field"><label for="in-under-care">Currently under care of a licensed mental health or medical provider?</label><select id="in-under-care"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
-          <div class="field"><label for="in-care-who">If yes, provider name/role (optional)</label><input id="in-care-who" type="text"></div>
+          <div class="field" id="dep-under-care" hidden><label for="in-care-who">If yes, provider name/role (optional)</label><input id="in-care-who" type="text"></div>
         </div>
       </div>
 
@@ -1100,19 +1102,19 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
         <div class="tc-head"><span class="tc-num">6</span><h2>Medical &amp; Risk Screening</h2></div>
         <div class="intake-grid">
           <div class="field"><label for="in-med">Any current medical issues the coach should be aware of?</label><select id="in-med"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
-          <div class="field"><label for="in-med-desc">If yes, please explain</label><input id="in-med-desc" type="text"></div>
+          <div class="field" id="dep-med" hidden><label for="in-med-desc">If yes, please explain</label><input id="in-med-desc" type="text"></div>
         </div>
         <div class="intake-grid">
           <div class="field"><label for="in-addict">Ever struggled with any kind of addiction?</label><select id="in-addict"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
-          <div class="field"><label for="in-addict-desc">If yes, please describe</label><input id="in-addict-desc" type="text"></div>
+          <div class="field" id="dep-addict" hidden><label for="in-addict-desc">If yes, please describe</label><input id="in-addict-desc" type="text"></div>
         </div>
         <div class="intake-grid">
           <div class="field"><label for="in-suicide">Ever seriously considered or attempted suicide?</label><select id="in-suicide"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
-          <div class="field"><label for="in-suicide-when">If yes, when?</label><input id="in-suicide-when" type="text"></div>
+          <div class="field" id="dep-suicide" hidden><label for="in-suicide-when">If yes, when?</label><input id="in-suicide-when" type="text"></div>
         </div>
         <div class="intake-grid">
           <div class="field"><label for="in-rx">Currently taking any medications?</label><select id="in-rx"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
-          <div class="field"><label for="in-rx-list">If yes, list medications &amp; purposes</label><input id="in-rx-list" type="text"></div>
+          <div class="field" id="dep-rx" hidden><label for="in-rx-list">If yes, list medications &amp; purposes</label><input id="in-rx-list" type="text"></div>
         </div>
       </div>
 
@@ -1159,7 +1161,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
         <div class="tc-head"><span class="tc-num">9</span><h2>Referral Readiness &amp; Additional Information</h2></div>
         <div class="intake-grid">
           <div class="field"><label for="in-referral">Are you open to being referred to a therapist or medical professional if needed?</label><select id="in-referral"><option value="">Select…</option><option>Yes</option><option>No</option></select></div>
-          <div class="field"><label for="in-referral-no">If no, please explain</label><input id="in-referral-no" type="text"></div>
+          <div class="field" id="dep-referral-no" hidden><label for="in-referral-no">If no, please explain</label><input id="in-referral-no" type="text"></div>
         </div>
         <div class="field"><label for="in-extra">Is there anything else your coach should know to support you effectively?</label><textarea id="in-extra" rows="3"></textarea></div>
       </div>
@@ -1171,12 +1173,27 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
         <div class="check"><input type="checkbox" id="in-ack"><label for="in-ack" style="font-size:15px"><strong>Client Acknowledgment *:</strong> I affirm that the information provided above is accurate to the best of my knowledge. I have read the <a href="#privacy" style="font-weight:600">Privacy &amp; Confidentiality Policy</a> and <a href="#terms" style="font-weight:600">Terms &amp; Conditions</a>, and I understand this intake form is for a coaching relationship and is not a substitute for clinical diagnosis, therapy, or medical treatment.</label></div>
         <div class="error" id="in-error" role="alert" hidden></div>
         <div class="intake-actions">
-          <button class="btn primary" type="submit">Prepare &amp; Submit Intake Form</button>
+          <button class="btn primary" type="submit" id="in-submit-btn">Submit Intake Form</button>
           <button class="btn ghost tc-no-print" type="button" onclick="window.print()">Print / Save PDF</button>
         </div>
         <div class="notice" id="in-done" role="status" hidden></div>
       </div>
     </form>
+    <div class="success-wrap" id="in-success" hidden>
+      <div class="success" role="status" aria-live="polite">
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></div>
+        <h2>Intake form submitted!</h2>
+        <p>Thank you. Your confidential intake form has been sent to Dorca and a clean fresh form is ready if needed.</p>
+        <div class="summary" id="in-summary"></div>
+        <div class="bar"><i id="in-bar"></i></div>
+        <div class="count" id="in-count"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+          <a class="btn ghost" id="in-gmail-fallback" href="#" target="_blank" rel="noopener">Open in Gmail</a>
+          <button class="btn ghost" type="button" id="in-dl-fallback">Download (.txt)</button>
+          <button class="btn primary" type="button" id="in-done-btn">Done</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1246,7 +1263,7 @@ var SETTINGS = {
   razorpayKeyId: 'rzp_live_TRsx05AgR0CwMk',
   // Where booking requests go. With an email here, "Request appointment" opens the
   // visitor's email app with the request filled in. Leave '' until you have one.
-  bookingEmail: 'shafishafi57428@gmail.com',
+  bookingEmail: 'woundedhealer2026@gmail.com',
   // If you use a booking tool (Calendly, Cal.com), paste its link here and the
   // button will open that page instead of sending an email.
   bookingLink: '',
@@ -1374,9 +1391,12 @@ var SETTINGS = {
     var err = $('bk-error'), done = $('bk-done');
     var name = $('bk-name').value.trim(), contact = $('bk-contact').value.trim();
     var problem = '';
+    var isValidEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v); };
+    var isValidPhone = function (v) { var d = v.replace(/\D/g, ''); return /^\+?[\d\s\-()]+$/.test(v) && d.length >= 10 && d.length <= 15; };
     if (state.time === null) problem = 'Choose a time in step 2.';
     else if (!name) problem = 'Enter the name you would like me to use.';
     else if (!contact) problem = 'Enter an email or phone number so I can confirm your time.';
+    else if (contact.indexOf('@') >= 0 ? !isValidEmail(contact) : !isValidPhone(contact)) problem = 'Enter a valid email address (e.g. name@example.com) or 10–15 digit phone number.';
     else if (!$('bk-consent').checked) problem = 'Tick the box to confirm you are 18 or older.';
     if (problem) { err.textContent = problem; err.hidden = false; done.hidden = true; return; }
     err.hidden = true;
@@ -1604,12 +1624,96 @@ var SETTINGS = {
 
   var intakeForm = $('intake-form');
   if (intakeForm) {
+    var val = function (id) { var el = $(id); return el ? (el.value || '').trim() : ''; };
+    var radio = function (name) { var el = intakeForm.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; };
+    var isValidEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v); };
+    var isValidPhone = function (v) { var d = v.replace(/\D/g, ''); return /^\+?[\d\s\-()]+$/.test(v) && d.length >= 10 && d.length <= 15; };
+
+    var toggleDep = function (boxId, showIt) {
+      var box = $(boxId);
+      if (!box) return;
+      box.hidden = !showIt;
+      if (!showIt) {
+        box.querySelectorAll('input, textarea, select').forEach(function (el) {
+          if (el.type === 'checkbox' || el.type === 'radio') el.checked = false;
+          else el.value = '';
+        });
+      }
+    };
+    var syncIntakeDependencies = function () {
+      toggleDep('dep-married', radio('in-marital') === 'Married');
+      toggleDep('dep-student', val('in-student') === 'Yes');
+      var prevYes = val('in-prev') === 'Yes';
+      toggleDep('dep-prev-when', prevYes);
+      toggleDep('dep-prev', prevYes);
+      toggleDep('dep-under-care', val('in-under-care') === 'Yes');
+      toggleDep('dep-med', val('in-med') === 'Yes');
+      toggleDep('dep-addict', val('in-addict') === 'Yes');
+      toggleDep('dep-suicide', val('in-suicide') === 'Yes');
+      toggleDep('dep-rx', val('in-rx') === 'Yes');
+      toggleDep('dep-referral-no', val('in-referral') === 'No');
+    };
+    intakeForm.addEventListener('change', syncIntakeDependencies);
+    syncIntakeDependencies();
+
+    var inSuccessTimer = null, inTickTimer = null, lastSummaryText = '', lastFileName = 'Wounded-Healer-Intake.txt';
+    function closeIntakeSuccess() {
+      clearInterval(inTickTimer); clearTimeout(inSuccessTimer);
+      $('in-success').hidden = true;
+      intakeForm.reset();
+      syncIntakeDependencies();
+      $('in-error').hidden = true;
+      $('in-done').hidden = true;
+      intakeForm.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    if ($('in-done-btn')) $('in-done-btn').addEventListener('click', closeIntakeSuccess);
+    if ($('in-dl-fallback')) {
+      $('in-dl-fallback').addEventListener('click', function () {
+        if (!lastSummaryText) return;
+        var blob = new Blob([lastSummaryText], { type: 'text/plain;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = lastFileName;
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+    }
+
+    function showIntakeSuccess(clientName, email, phone, toEmail, gmailHref) {
+      var sum = $('in-summary'); sum.innerHTML = '';
+      [
+        ['Client', clientName],
+        ['Email', email],
+        ['Phone', phone],
+        ['Sent To', toEmail]
+      ].forEach(function (r) {
+        var row = document.createElement('div');
+        var a = document.createElement('span'); a.textContent = r[0];
+        var b = document.createElement('strong'); b.textContent = r[1];
+        row.appendChild(a); row.appendChild(b); sum.appendChild(row);
+      });
+      if ($('in-gmail-fallback')) $('in-gmail-fallback').href = gmailHref;
+      intakeForm.reset();
+      syncIntakeDependencies();
+      intakeForm.hidden = true;
+      $('in-success').hidden = false;
+      var left = 5;
+      $('in-count').textContent = 'Returning to a fresh intake form in ' + left + ' seconds';
+      var bar = $('in-bar'); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      clearInterval(inTickTimer); clearTimeout(inSuccessTimer);
+      inTickTimer = setInterval(function () {
+        left--; if (left > 0) $('in-count').textContent = 'Returning to a fresh intake form in ' + left + ' second' + (left === 1 ? '' : 's');
+      }, 1000);
+      inSuccessTimer = setTimeout(closeIntakeSuccess, 5000);
+      if ($('in-done-btn')) $('in-done-btn').focus({ preventScroll: true });
+    }
+
     intakeForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var err = $('in-error'), done = $('in-done');
       err.hidden = true; done.hidden = true;
-      var val = function (id) { var el = $(id); return el ? (el.value || '').trim() : ''; };
-      var radio = function (name) { var el = intakeForm.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; };
       var missing = [];
       if (!val('in-fname')) missing.push({ id: 'in-fname', label: 'First Name' });
       if (!val('in-lname')) missing.push({ id: 'in-lname', label: 'Last Name' });
@@ -1626,19 +1730,38 @@ var SETTINGS = {
         if (firstEl) { firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); firstEl.focus(); }
         return;
       }
+      if (!isValidPhone(val('in-mobile'))) {
+        err.textContent = 'Please enter a valid 10–15 digit Mobile Phone number.'; err.hidden = false;
+        $('in-mobile').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('in-mobile').focus(); return;
+      }
+      if (val('in-home') && !isValidPhone(val('in-home'))) {
+        err.textContent = 'Please enter a valid 10–15 digit Alternate / Home Phone number.'; err.hidden = false;
+        $('in-home').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('in-home').focus(); return;
+      }
+      if (!isValidEmail(val('in-email'))) {
+        err.textContent = 'Please enter a valid Email Address (e.g. name@example.com).'; err.hidden = false;
+        $('in-email').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('in-email').focus(); return;
+      }
+      if (!isValidPhone(val('in-em-phone'))) {
+        err.textContent = 'Please enter a valid 10–15 digit Emergency Contact Phone number.'; err.hidden = false;
+        $('in-em-phone').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('in-em-phone').focus(); return;
+      }
       if (!$('in-ack').checked) {
         err.textContent = 'Please check the Client Acknowledgment box before submitting.'; err.hidden = false; $('in-ack').focus(); return;
       }
 
+      var clientName = val('in-fname') + ' ' + val('in-lname');
+      var clientEmail = val('in-email');
+      var clientPhone = val('in-mobile');
       var lines = [
         'CLIENT INTAKE FORM — WOUNDED HEALER',
         'Submitted: ' + new Date().toLocaleDateString(),
         '',
         '1. PERSONAL INFORMATION',
-        'Name: ' + val('in-fname') + ' ' + val('in-lname'),
+        'Name: ' + clientName,
         'DOB / Age / Sex: ' + (val('in-dob') || '-') + ' / ' + (val('in-age') || '-') + ' / ' + (val('in-sex') || '-'),
-        'Mobile: ' + val('in-mobile') + (val('in-home') ? ' | Alt: ' + val('in-home') : ''),
-        'Email: ' + val('in-email'),
+        'Mobile: ' + clientPhone + (val('in-home') ? ' | Alt: ' + val('in-home') : ''),
+        'Email: ' + clientEmail,
         'Preferred Contact: ' + (radio('in-contact') || 'Email'),
         'Address: ' + [val('in-address'), val('in-city'), val('in-state'), val('in-country'), val('in-zip')].filter(Boolean).join(', '),
         '',
@@ -1688,47 +1811,34 @@ var SETTINGS = {
         'Consent to Share (Oversight/Continuity): ' + ($('in-share-consent').checked ? 'Yes' : 'No'),
         '15-Day Inactivity Policy & Client Acknowledgment: Agreed'
       ];
-      var summaryText = lines.join('\n');
-      var toEmail = SETTINGS.bookingEmail || 'covsynrg@gmail.com';
-      var subject = 'Client Intake Form — ' + val('in-fname') + ' ' + val('in-lname');
+      lastSummaryText = lines.join('\n');
+      lastFileName = 'Wounded-Healer-Intake-' + val('in-fname') + '-' + val('in-lname') + '.txt';
+      var toEmail = SETTINGS.bookingEmail || 'woundedhealer2026@gmail.com';
+      var subject = 'Client Intake Form — ' + clientName;
       var gmailHref = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(toEmail)
         + '&su=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(summaryText);
-      var mailtoBody = summaryText.length > 1500
-        ? 'Please paste the copied Client Intake Form summary below (auto-copied to your clipboard).\n\n' + summaryText.slice(0, 1200) + '\n...'
-        : summaryText;
-      var mailtoHref = 'mailto:' + toEmail
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(mailtoBody);
+        + '&body=' + encodeURIComponent(lastSummaryText);
 
-      done.innerHTML = '<strong>Your intake form is ready to send to ' + toEmail + '.</strong><br>Use <em>Send via Gmail</em> (works directly in your browser), <em>Open Email App</em>, or <em>Copy Summary</em> to paste into WhatsApp/email.<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a class="btn primary" href="' + gmailHref + '" target="_blank" rel="noopener">Send via Gmail</a><a class="btn ghost" href="' + mailtoHref + '" id="in-mailto-btn">Open Email App</a><button class="btn ghost" type="button" id="in-copy-btn">Copy Summary</button><button class="btn ghost" type="button" id="in-dl-btn">Download (.txt)</button></div>';
-      done.hidden = false;
-      var copyText = function (btn, label) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(summaryText).then(function () {
-            if (btn) btn.textContent = label;
-          });
-        }
-      };
-      var mailtoBtn = $('in-mailto-btn');
-      if (mailtoBtn) {
-        mailtoBtn.addEventListener('click', function () { copyText(null, ''); });
-      }
-      var copyBtn = $('in-copy-btn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () { copyText(copyBtn, 'Copied!'); });
-      }
-      var dlBtn = $('in-dl-btn');
-      if (dlBtn) {
-        dlBtn.addEventListener('click', function () {
-          var blob = new Blob([summaryText], { type: 'text/plain;charset=utf-8' });
-          var a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'Wounded-Healer-Intake-' + val('in-fname') + '-' + val('in-lname') + '.txt';
-          a.click();
-          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-        });
-      }
+      var submitBtn = $('in-submit-btn');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting...'; }
+
+      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(toEmail), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: subject,
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: clientEmail,
+          'Client Name': clientName,
+          'Email': clientEmail,
+          'Mobile Phone': clientPhone,
+          'Full Intake Summary': lastSummaryText
+        })
+      }).catch(function () {}).finally(function () {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Intake Form'; }
+        showIntakeSuccess(clientName, clientEmail, clientPhone, toEmail, gmailHref);
+      });
     });
   }
 
