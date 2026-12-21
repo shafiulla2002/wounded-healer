@@ -186,7 +186,9 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
 
 /* success card */
 .success-wrap{padding-block:40px 96px}
-.success{max-width:640px;margin:0 auto;text-align:center;background:linear-gradient(180deg,#fff,#FFFBF0);border:2px solid var(--gold);border-radius:28px;box-shadow:var(--shadow-lg);padding:56px 40px 44px;animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+.success{position:relative;max-width:640px;margin:0 auto;text-align:center;background:linear-gradient(180deg,#fff,#FFFBF0);border:2px solid var(--gold);border-radius:28px;box-shadow:var(--shadow-lg);padding:56px 40px 44px;animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+.success-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.success-close:hover{background:var(--sand);border-color:var(--gold)}
 .success .tick{width:92px;height:92px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-2),var(--gold));box-shadow:0 14px 30px -10px rgba(184,134,43,.7)}
 .success .tick svg{width:46px;height:46px;stroke:#fff;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .success h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
@@ -195,7 +197,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
 .success .summary div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
 .success .bar{height:5px;border-radius:3px;background:var(--line);margin:28px auto 8px;max-width:420px;overflow:hidden}
 .success .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));transform-origin:left}
-.success .bar i.run{animation:drain 5s linear forwards}
+.success .bar i.run{animation:drain 10s linear forwards}
 .success .count{font-size:14px;color:var(--muted);margin-bottom:22px}
 @keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
@@ -655,6 +657,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
   </form>
   <div class="wrap success-wrap" id="bk-success" hidden>
     <div class="success" role="status" aria-live="polite">
+      <button type="button" class="success-close" id="bk-close-x" aria-label="Close confirmation">✕</button>
       <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></div>
       <h2>Payment &amp; booking confirmed!</h2>
       <p>Thank you. Your payment was received and your appointment request has been confirmed. A receipt and appointment details have been recorded.</p>
@@ -662,6 +665,9 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
       <div class="bar"><i id="bk-bar"></i></div>
       <div class="count" id="bk-count"></div>
       <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <a class="btn ghost" id="bk-gmail-btn" href="#" target="_blank" rel="noopener">Open in Gmail</a>
+        <a class="btn ghost" id="bk-wa-btn" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
+        <button class="btn ghost" type="button" id="bk-dl-btn">Download Receipt (.txt)</button>
         <a class="btn ghost" href="#intake">Complete Client Intake Form</a>
         <button class="btn primary" type="button" id="bk-done-btn">Done</button>
       </div>
@@ -1181,14 +1187,16 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
     </form>
     <div class="success-wrap" id="in-success" hidden>
       <div class="success" role="status" aria-live="polite">
+        <button type="button" class="success-close" id="in-close-x" aria-label="Close confirmation">✕</button>
         <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></div>
         <h2>Intake form submitted!</h2>
-        <p>Thank you. Your confidential intake form has been sent to Dorca and a clean fresh form is ready if needed.</p>
+        <p>Thank you. Your confidential intake form has been recorded for Dorca and a clean fresh form is ready if needed.</p>
         <div class="summary" id="in-summary"></div>
         <div class="bar"><i id="in-bar"></i></div>
         <div class="count" id="in-count"></div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
           <a class="btn ghost" id="in-gmail-fallback" href="#" target="_blank" rel="noopener">Open in Gmail</a>
+          <a class="btn ghost" id="in-wa-fallback" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
           <button class="btn ghost" type="button" id="in-dl-fallback">Download (.txt)</button>
           <button class="btn primary" type="button" id="in-done-btn">Done</button>
         </div>
@@ -1264,6 +1272,7 @@ var SETTINGS = {
   // Where booking requests go. With an email here, "Request appointment" opens the
   // visitor's email app with the request filled in. Leave '' until you have one.
   bookingEmail: 'woundedhealer2026@gmail.com',
+  whatsappNumber: '',
   // If you use a booking tool (Calendly, Cal.com), paste its link here and the
   // button will open that page instead of sending an email.
   bookingLink: '',
@@ -1450,6 +1459,28 @@ var SETTINGS = {
         var paymentId = response.razorpay_payment_id || 'Captured';
         btn.textContent = 'Recording booking...';
 
+        var buildReplyBlock = function (cName, cEmail, cPhone, sLabel, wLabel) {
+          var meetTitle = 'Wounded Healer Session — ' + cName;
+          var meetDetails = 'Online counselling / mental health coaching session with Dorca (Wounded Healer).\nClient: ' + cName + (cPhone ? '\nPhone: ' + cPhone : '');
+          var gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(meetTitle)
+            + '&details=' + encodeURIComponent(meetDetails)
+            + (cEmail ? '&add=' + encodeURIComponent(cEmail) : '');
+          var replyBody = 'Dear ' + cName + ',\n\nThank you for reaching out to Wounded Healer.\n\n'
+            + 'Your ' + (sLabel || 'session') + ' is scheduled for: ' + (wLabel || '[Date & Time]') + '\n'
+            + 'Live Google Meet Link: [Paste Google Meet Link Here]\n\n'
+            + 'Please join 5 minutes before the session. Feel free to reply here or message on WhatsApp if you need any changes.\n\n'
+            + 'Warm regards,\nDorca\nWounded Healer';
+          var replyGmail = cEmail
+            ? 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(cEmail) + '&su=' + encodeURIComponent('Your Wounded Healer Session & Google Meet Link') + '&body=' + encodeURIComponent(replyBody)
+            : '';
+          var digits = (cPhone || '').replace(/\D/g, '');
+          var replyWa = digits.length >= 10
+            ? 'https://wa.me/' + digits + '?text=' + encodeURIComponent(replyBody)
+            : '';
+          return { gcalUrl: gcalUrl, replyGmail: replyGmail, replyWa: replyWa, replyBody: replyBody };
+        };
+        var replyTools = buildReplyBlock(name, isEmail ? contact : '', isPhone ? contact : '', t.name, whenText());
+
         var payload = {
           _subject: 'PAID Booking: ' + t.name + ' - ' + paymentId,
           _template: 'table',
@@ -1463,22 +1494,38 @@ var SETTINGS = {
           'Name to use': name,
           'Email or phone': contact,
           'Safest way to contact': $('bk-safe').value,
-          'Note': $('bk-note').value.trim() || 'None'
+          'Note': $('bk-note').value.trim() || 'None',
+          'Schedule Google Meet Invite (1-Click)': replyTools.gcalUrl,
+          'Reply to Client via Gmail (Pre-filled Meet Template)': replyTools.replyGmail || 'Client used phone only',
+          'Reply to Client via WhatsApp (Pre-filled Meet Template)': replyTools.replyWa || 'Client used email only'
         };
         if (isEmail) payload._replyto = contact;
 
-        // Send booking and payment details to admin email
+        // Send booking and payment details to admin email (non-blocking)
         if (SETTINGS.bookingEmail) {
           fetch('https://formsubmit.co/ajax/' + encodeURIComponent(SETTINGS.bookingEmail), {
             method: 'POST',
+            keepalive: true,
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(payload)
           }).catch(function () {});
         }
 
+        var receiptText = [
+          'WOUNDED HEALER — BOOKING RECEIPT',
+          'Appointment: ' + t.name,
+          'Requested Time: ' + whenText(),
+          'Total Paid: ' + totalFormatted,
+          'Payment ID: ' + paymentId,
+          'Client Name: ' + name,
+          'Contact: ' + contact,
+          'Safest Contact: ' + $('bk-safe').value,
+          'Note: ' + ($('bk-note').value.trim() || 'None')
+        ].join('\n');
+
         btn.disabled = false;
         btn.textContent = defaultBtnLabel;
-        showSuccess(t.name, whenText(), totalFormatted, paymentId);
+        showSuccess(t.name, whenText(), totalFormatted, paymentId, receiptText);
       },
       modal: {
         ondismiss: function () {
@@ -1509,8 +1556,19 @@ var SETTINGS = {
 
 
   // ---------- success card ----------
-  var successTimer = null, tickTimer = null;
-  function showSuccess(typeName, when, total, paymentId) {
+  var successTimer = null, tickTimer = null, lastBkReceipt = '';
+  function showSuccess(typeName, when, total, paymentId, receiptText) {
+    lastBkReceipt = receiptText || '';
+    var toEmail = SETTINGS.bookingEmail || 'woundedhealer2026@gmail.com';
+    if ($('bk-gmail-btn')) {
+      $('bk-gmail-btn').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(toEmail)
+        + '&su=' + encodeURIComponent('Booking Confirmation — ' + typeName)
+        + '&body=' + encodeURIComponent(lastBkReceipt);
+    }
+    if ($('bk-wa-btn')) {
+      var waDigits = (SETTINGS.whatsappNumber || '').replace(/\D/g, '');
+      $('bk-wa-btn').href = (waDigits ? 'https://wa.me/' + waDigits : 'https://wa.me/') + '?text=' + encodeURIComponent(lastBkReceipt);
+    }
     var sum = $('bk-summary'); sum.innerHTML = '';
     var items = [
       ['Appointment', typeName],
@@ -1526,7 +1584,7 @@ var SETTINGS = {
     });
     $('book-form').hidden = true;
     $('bk-success').hidden = false;
-    var left = 5;
+    var left = 10;
     $('bk-count').textContent = 'Returning to the booking form in ' + left + ' seconds';
     var bar = $('bk-bar'); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1534,7 +1592,7 @@ var SETTINGS = {
     tickTimer = setInterval(function () {
       left--; if (left > 0) $('bk-count').textContent = 'Returning to the booking form in ' + left + ' second' + (left === 1 ? '' : 's');
     }, 1000);
-    successTimer = setTimeout(closeSuccess, 5000);
+    successTimer = setTimeout(closeSuccess, 10000);
     $('bk-done-btn').focus({ preventScroll: true });
   }
   function closeSuccess() {
@@ -1550,6 +1608,18 @@ var SETTINGS = {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   $('bk-done-btn').addEventListener('click', closeSuccess);
+  if ($('bk-close-x')) $('bk-close-x').addEventListener('click', closeSuccess);
+  if ($('bk-dl-btn')) {
+    $('bk-dl-btn').addEventListener('click', function () {
+      if (!lastBkReceipt) return;
+      var blob = new Blob([lastBkReceipt], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Wounded-Healer-Booking-Receipt.txt';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+  }
 
 
   // ---------- Dorcas Kitchen gallery & lightbox ----------
@@ -1668,6 +1738,7 @@ var SETTINGS = {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     if ($('in-done-btn')) $('in-done-btn').addEventListener('click', closeIntakeSuccess);
+    if ($('in-close-x')) $('in-close-x').addEventListener('click', closeIntakeSuccess);
     if ($('in-dl-fallback')) {
       $('in-dl-fallback').addEventListener('click', function () {
         if (!lastSummaryText) return;
@@ -1680,7 +1751,7 @@ var SETTINGS = {
       });
     }
 
-    function showIntakeSuccess(clientName, email, phone, toEmail, gmailHref) {
+    function showIntakeSuccess(clientName, email, phone, toEmail, gmailHref, waHref) {
       var sum = $('in-summary'); sum.innerHTML = '';
       [
         ['Client', clientName],
@@ -1694,11 +1765,12 @@ var SETTINGS = {
         row.appendChild(a); row.appendChild(b); sum.appendChild(row);
       });
       if ($('in-gmail-fallback')) $('in-gmail-fallback').href = gmailHref;
+      if ($('in-wa-fallback')) $('in-wa-fallback').href = waHref;
       intakeForm.reset();
       syncIntakeDependencies();
       intakeForm.hidden = true;
       $('in-success').hidden = false;
-      var left = 5;
+      var left = 10;
       $('in-count').textContent = 'Returning to a fresh intake form in ' + left + ' seconds';
       var bar = $('in-bar'); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1706,7 +1778,7 @@ var SETTINGS = {
       inTickTimer = setInterval(function () {
         left--; if (left > 0) $('in-count').textContent = 'Returning to a fresh intake form in ' + left + ' second' + (left === 1 ? '' : 's');
       }, 1000);
-      inSuccessTimer = setTimeout(closeIntakeSuccess, 5000);
+      inSuccessTimer = setTimeout(closeIntakeSuccess, 10000);
       if ($('in-done-btn')) $('in-done-btn').focus({ preventScroll: true });
     }
 
@@ -1818,12 +1890,28 @@ var SETTINGS = {
       var gmailHref = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(toEmail)
         + '&su=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(lastSummaryText);
+      var waDigits = (SETTINGS.whatsappNumber || '').replace(/\D/g, '');
+      var waHref = (waDigits ? 'https://wa.me/' + waDigits : 'https://wa.me/') + '?text=' + encodeURIComponent(lastSummaryText);
 
-      var submitBtn = $('in-submit-btn');
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting...'; }
+      // Build 1-click Google Meet + pre-filled reply links for Dorca Madam
+      var gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Wounded Healer Session — ' + clientName)
+        + '&details=' + encodeURIComponent('Online counselling / mental health coaching session with Dorca (Wounded Healer).\nClient: ' + clientName + '\nPhone: ' + clientPhone)
+        + '&add=' + encodeURIComponent(clientEmail);
+      var replyBody = 'Dear ' + clientName + ',\n\nThank you for completing your intake form with Wounded Healer.\n\n'
+        + 'Your live session is scheduled for: [Date & Time]\n'
+        + 'Live Google Meet Link: [Paste Google Meet Link Here]\n\n'
+        + 'Please join 5 minutes before the session. Feel free to reply here or message on WhatsApp if you need any changes.\n\n'
+        + 'Warm regards,\nDorca\nWounded Healer';
+      var replyGmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(clientEmail)
+        + '&su=' + encodeURIComponent('Your Wounded Healer Session & Google Meet Link')
+        + '&body=' + encodeURIComponent(replyBody);
+      var cDigits = clientPhone.replace(/\D/g, '');
+      var replyWa = cDigits.length >= 10 ? 'https://wa.me/' + cDigits + '?text=' + encodeURIComponent(replyBody) : '';
 
+      // Fire background submission without blocking the UI
       fetch('https://formsubmit.co/ajax/' + encodeURIComponent(toEmail), {
         method: 'POST',
+        keepalive: true,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
           _subject: subject,
@@ -1833,12 +1921,14 @@ var SETTINGS = {
           'Client Name': clientName,
           'Email': clientEmail,
           'Mobile Phone': clientPhone,
+          'Schedule Google Meet Invite (1-Click)': gcalUrl,
+          'Reply to Client via Gmail (Pre-filled Meet Template)': replyGmail,
+          'Reply to Client via WhatsApp (Pre-filled Meet Template)': replyWa || 'N/A',
           'Full Intake Summary': lastSummaryText
         })
-      }).catch(function () {}).finally(function () {
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Intake Form'; }
-        showIntakeSuccess(clientName, clientEmail, clientPhone, toEmail, gmailHref);
-      });
+      }).catch(function () {});
+
+      showIntakeSuccess(clientName, clientEmail, clientPhone, toEmail, gmailHref, waHref);
     });
   }
 
