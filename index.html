@@ -248,6 +248,39 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
   .dk-lb-next{right:8px}
 }
 
+/* Terms & Conditions */
+.tc-wrap{max-width:920px;margin:0 auto;padding-block:56px 96px;display:flex;flex-direction:column;gap:22px}
+.tc-disclaimer{background:linear-gradient(135deg,#FFF9E8,#FFFDF7);border:1.5px solid var(--gold);border-radius:18px;padding:24px 28px;box-shadow:var(--shadow)}
+.tc-disclaimer strong{color:var(--navy);display:block;margin-bottom:6px;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.tc-disclaimer p{margin:0;font-size:15.5px;color:var(--body);line-height:1.65}
+.tc-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 32px;box-shadow:var(--shadow)}
+.tc-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.tc-num{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--gold-soft),#fff);border:1px solid var(--line);color:var(--gold);font-family:var(--serif);font-size:20px;font-weight:700;display:grid;place-items:center;flex:none}
+.tc-card h2{font-size:clamp(24px,3vw,30px);margin:0}
+.tc-card p{font-size:16.5px;color:var(--body);margin-bottom:10px}
+.tc-card p:last-child{margin-bottom:0}
+.tc-list{margin:10px 0 12px;padding-left:20px;color:var(--body);font-size:16.5px;line-height:1.75}
+.tc-list li{margin-bottom:6px}
+.tc-subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:14px 0}
+.tc-subbox{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tc-subbox h3{font-size:17px;margin-bottom:8px;color:var(--navy)}
+.tc-check-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0}
+.tc-check-pill{display:inline-flex;align-items:center;gap:7px;font-size:15.5px;color:var(--ink)}
+.tc-blank{display:inline-block;min-width:90px;border-bottom:1.5px solid var(--muted);height:1.1em;vertical-align:baseline}
+.tc-sig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:6px}
+.tc-sig-card{background:linear-gradient(180deg,#fff,#FFFBF0);border:1.5px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:var(--shadow)}
+.tc-sig-card h3{font-size:20px;font-family:var(--serif);color:var(--navy);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.tc-sig-line{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 0 6px;border-bottom:1.5px dashed var(--line);font-size:15.5px;color:var(--body)}
+@media(max-width:640px){
+  .tc-card,.tc-disclaimer,.tc-sig-card{padding:22px 18px}
+  .tc-wrap{padding-block:36px 72px}
+}
+@media print{
+  header,footer,.dk-lightbox,#book-form,.tc-no-print{display:none!important}
+  .tc-wrap{padding-block:0}
+  .tc-card,.tc-sig-card,.tc-disclaimer{box-shadow:none;break-inside:avoid}
+}
+
 </style>
 </head>
 <body>
@@ -275,6 +308,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
       <a class="link" href="#services" data-nav="services">Services and fees</a>
       <a class="link" href="#about" data-nav="about">About</a>
       <a class="link" href="#womens-empowerment" data-nav="womens-empowerment">Women's Empowerment</a>
+      <a class="link" href="#terms" data-nav="terms">Terms &amp; Conditions</a>
       <a class="btn gold sm" href="#book">Book an appointment</a>
     </nav>
   </div>
@@ -754,6 +788,145 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
   </div>
 </div>
 
+<!-- ===================== TERMS & CONDITIONS ===================== -->
+<div data-page="terms" hidden>
+  <div class="hero-bg">
+    <div class="wrap section stack" style="padding-block:64px 48px;gap:16px">
+      <div class="eyebrow">Agreement &amp; Ethical Guidelines</div>
+      <h1 style="font-size:clamp(36px,5vw,58px)">Terms &amp; Conditions</h1>
+      <p class="lead">Professional Mental Health Coaching Agreement</p>
+      <div class="tc-no-print" style="margin-top:4px">
+        <button type="button" class="btn outline sm" onclick="window.print()">Print Agreement</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap tc-wrap">
+    <div class="tc-disclaimer reveal">
+      <strong>Disclaimer</strong>
+      <p>This sample coaching agreement is provided for informational and educational purposes only. It does not constitute legal advice and should not be relied upon as a substitute for consultation with a qualified attorney. Coaches are strongly encouraged to have this agreement reviewed and customized by a legal consultant and business attorney familiar with their specific practice, state laws, and professional context before use. This document is provided as a courtesy to support ethical and professional practice.</p>
+    </div>
+
+    <div class="tc-card reveal" style="background:var(--sand);border-color:#E3CD8F">
+      <p style="font-size:17px;color:var(--ink)">This Mental Health Coaching Agreement (<strong>&ldquo;Agreement&rdquo;</strong>) is made and entered into on this <span class="tc-blank" style="min-width:50px"></span> day of <span class="tc-blank" style="min-width:110px"></span>, <span class="tc-blank" style="min-width:65px"></span> (YEAR), by and between the undersigned client (<strong>&ldquo;Client&rdquo;</strong>) and the undersigned coach (<strong>&ldquo;Coach&rdquo;</strong>). The purpose of this Agreement is to establish the terms and conditions under which mental health coaching services will be provided.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">1</span><h2>Scope of Coaching Services</h2></div>
+      <p>Mental health coaching is a strengths-based, goal-oriented process designed to support the Client in improving emotional well-being, developing effective coping strategies, and achieving personal and professional goals. Coaching is not a substitute for therapy, counseling, or medical treatment. <strong>[Your Name]</strong> is not a licensed mental health or medical professional and does not diagnose, treat, or provide clinical services. If at any point the Coach believes that clinical or medical support is needed, a referral may be recommended. The Client understands and agrees that they are responsible for seeking appropriate professional care when necessary.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">2</span><h2>Confidentiality &amp; Limits</h2></div>
+      <p>All coaching sessions are confidential. However, confidentiality may be breached under the following circumstances:</p>
+      <ul class="tc-list">
+        <li>If the Client expresses an intent to harm themselves or others.</li>
+        <li>If there is suspected abuse or neglect of a minor, elderly person, or vulnerable adult.</li>
+        <li>If required by law, court order, or subpoena.</li>
+        <li>If the Client has any serious mental health issues that require informing immediate family members.</li>
+      </ul>
+      <p>The Coach will make reasonable efforts to discuss any necessary disclosure with the Client before breaking confidentiality when possible. Coaching will follow confidentiality standards consistent with professional ethical guidelines.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">3</span><h2>Coaching Relationship &amp; Responsibilities</h2></div>
+      <p>The Client understands that coaching is a collaborative relationship focused on achieving specific goals. The Coach agrees to provide support, guidance, and accountability in alignment with the Client&rsquo;s goals.</p>
+      <div class="tc-subgrid">
+        <div class="tc-subbox">
+          <h3>The Client agrees to:</h3>
+          <ul class="tc-list" style="margin-bottom:0">
+            <li>Actively participate in the coaching process.</li>
+            <li>Be honest about their progress, struggles, and needs.</li>
+            <li>Take full responsibility for their decisions and actions.</li>
+          </ul>
+        </div>
+        <div class="tc-subbox">
+          <h3>The Coach agrees to:</h3>
+          <ul class="tc-list" style="margin-bottom:0">
+            <li>Listen actively and provide professional coaching support.</li>
+            <li>Offer strategies, accountability, and feedback tailored to the Client&rsquo;s goals.</li>
+            <li>Refer the Client to additional resources or professionals when needed.</li>
+          </ul>
+        </div>
+      </div>
+      <p>The Coach does not guarantee specific results or outcomes. The Coach reserves the right to refer the Client to another provider or discontinue coaching if ethical boundaries are violated or if the coaching relationship is no longer appropriate.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">4</span><h2>Coaching Fees &amp; Payment Policy</h2></div>
+      <ul class="tc-list">
+        <li><strong>Session Fee:</strong> $<span class="tc-blank" style="min-width:70px"></span> per session (duration: <span class="tc-blank" style="min-width:55px"></span> minutes)</li>
+        <li>
+          <strong>Payment Method:</strong>
+          <div class="tc-check-row">
+            <span class="tc-check-pill">&#9744; Credit/Debit</span>
+            <span class="tc-check-pill">&#9744; PayPal</span>
+            <span class="tc-check-pill">&#9744; Other: <span class="tc-blank" style="min-width:120px"></span></span>
+          </div>
+        </li>
+        <li>
+          <strong>Payment is due:</strong>
+          <div class="tc-check-row">
+            <span class="tc-check-pill">&#9744; Before each session</span>
+            <span class="tc-check-pill">&#9744; Monthly</span>
+            <span class="tc-check-pill">&#9744; Other: <span class="tc-blank" style="min-width:120px"></span></span>
+          </div>
+        </li>
+        <li><strong>Late Payment Policy:</strong> Payments not received within <span class="tc-blank" style="min-width:45px"></span> days will incur a $<span class="tc-blank" style="min-width:50px"></span> late fee.</li>
+      </ul>
+      <p>Coaching services are not reimbursable by insurance and are not considered medical expenses for tax purposes.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">5</span><h2>Cancellation, Rescheduling &amp; Refund Policy</h2></div>
+      <ul class="tc-list" style="margin-bottom:0">
+        <li>Sessions must be canceled or rescheduled at least 24 hours in advance to avoid a cancellation fee of <strong>Rs. 300/-</strong> (Outside India: <strong>$20</strong>).</li>
+        <li>No-shows or cancellations made with less than 24-hour notice will be charged in full.</li>
+        <li>Refunds are not available for completed sessions.</li>
+      </ul>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">6</span><h2>Disclaimer &amp; Limitation of Liability</h2></div>
+      <p>The Client acknowledges that:</p>
+      <ul class="tc-list" style="margin-bottom:0">
+        <li>The Coach is not a licensed therapist, psychologist, psychiatrist, or medical professional.</li>
+        <li>Coaching services do not constitute medical, psychiatric, or psychological treatment.</li>
+        <li>The Client agrees to indemnify and hold the Coach harmless from any claims, losses, or damages arising from participation in coaching services, including indirect or consequential damages.</li>
+        <li>The Client acknowledges that communication via email, text, or video conferencing may carry confidentiality risks, and agrees to use these methods at their discretion. The Coach will take reasonable steps to ensure secure communication.</li>
+      </ul>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">7</span><h2>Termination of Agreement</h2></div>
+      <p>Either party may terminate this Agreement at any time with written notice. The Client remains responsible for any outstanding fees due for sessions already conducted. If the Coach terminates the coaching relationship without cause, unused sessions will be refunded to the Client in full.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">8</span><h2>Acknowledgment &amp; Agreement</h2></div>
+      <p>By signing below, the Client acknowledges that they have read, understood, and agreed to the terms of this Agreement. The Client understands the nature and limitations of coaching and enters into this Agreement willingly.</p>
+    </div>
+
+    <div class="tc-card reveal">
+      <div class="tc-head"><span class="tc-num">9</span><h2>Client Access to Agreement</h2></div>
+      <p>A copy of this signed agreement will be provided to the Client upon request and is available at the start of the coaching relationship.</p>
+    </div>
+
+    <div class="tc-sig-grid reveal">
+      <div class="tc-sig-card">
+        <h3>Client Information</h3>
+        <div class="tc-sig-line"><span>Client Name:</span><span>Date: ___________</span></div>
+        <div class="tc-sig-line"><span>Client Signature:</span><span></span></div>
+      </div>
+      <div class="tc-sig-card">
+        <h3>Coach Information</h3>
+        <div class="tc-sig-line"><span>Coach Name:</span><span>Date: ___________</span></div>
+        <div class="tc-sig-line"><span>Coach Signature:</span><span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 </main>
 
 <div class="dk-lightbox" id="dk-lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
@@ -863,11 +1036,13 @@ var SETTINGS = {
   }
 
   // ---------- page switching ----------
-  var pages = ['home', 'services', 'about', 'womens-empowerment', 'book'];
+  var pages = ['home', 'services', 'about', 'womens-empowerment', 'terms', 'book'];
   function show() {
     var hash = (location.hash || '').slice(1);
-    if (!hash && location.pathname && location.pathname.indexOf('womens-empowerment') >= 0) {
-      hash = 'womens-empowerment';
+    if (hash === 'terms-and-conditions') hash = 'terms';
+    if (!hash && location.pathname) {
+      if (location.pathname.indexOf('womens-empowerment') >= 0) hash = 'womens-empowerment';
+      else if (location.pathname.indexOf('terms') >= 0) hash = 'terms';
     }
     if (!hash) hash = 'home';
     var page = pages.indexOf(hash) >= 0 ? hash : 'home';
