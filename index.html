@@ -1246,6 +1246,8 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
       <div class="fheading">Photos</div>
       <div class="fitems">
         <div>Images from <a href="https://unsplash.com" target="_blank" rel="noopener" class="flink" style="color:var(--gold-2)">Unsplash</a>, free to use under the Unsplash License.</div>
+        <div style="margin-top:8px">Explore real moments from our <strong style="color:#fff">Dorcas Kitchen</strong> journey—women learning, cooking, and building independent futures.</div>
+        <div style="margin-top:10px"><a class="btn gold" href="#womens-empowerment-gallery" style="padding:8px 16px;font-size:13.5px">View Women's Empowerment Photos →</a></div>
       </div>
     </div>
     <div class="fcol">
@@ -1320,9 +1322,11 @@ var SETTINGS = {
   var pages = ['home', 'services', 'about', 'womens-empowerment', 'terms', 'privacy', 'intake', 'book'];
   function show() {
     var hash = (location.hash || '').slice(1);
+    var scrollTarget = hash;
     if (hash === 'terms-and-conditions') hash = 'terms';
     else if (hash === 'privacy-policy' || hash === 'informed-consent') hash = 'privacy';
     else if (hash === 'client-intake') hash = 'intake';
+    else if (hash === 'womens-empowerment-gallery') hash = 'womens-empowerment';
     if (!hash && location.pathname) {
       if (location.pathname.indexOf('womens-empowerment') >= 0) hash = 'womens-empowerment';
       else if (location.pathname.indexOf('terms') >= 0) hash = 'terms';
@@ -1335,7 +1339,9 @@ var SETTINGS = {
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       if (a.getAttribute('data-nav') === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (hash === 'how') $('how-section').scrollIntoView(); else window.scrollTo(0, 0);
+    if (scrollTarget === 'how') $('how-section').scrollIntoView();
+    else if (scrollTarget === 'womens-empowerment-gallery' && $('dk-gallery')) $('dk-gallery').scrollIntoView({ behavior: 'smooth' });
+    else window.scrollTo(0, 0);
     observe();
   }
   window.addEventListener('hashchange', show);
