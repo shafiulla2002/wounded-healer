@@ -10,6 +10,8 @@
 <meta name="theme-color" content="#10284F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://checkout.razorpay.com">
+<link rel="dns-prefetch" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&display=swap">
 <!--
   HOW TO USE THIS FILE
@@ -1265,8 +1267,8 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
   </div>
 </footer>
 
-<!-- Razorpay Checkout SDK -->
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<!-- Razorpay Checkout SDK (async so it never blocks page rendering) -->
+<script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
 
 <script>
 /* ===================== SETTINGS: edit these ===================== */
@@ -1313,8 +1315,12 @@ var SETTINGS = {
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { threshold: .12 }) : null;
   function observe() {
-    document.querySelectorAll('.reveal:not(.in)').forEach(function (el) {
-      if (io) io.observe(el); else el.classList.add('in');
+    var activePage = document.querySelector('[data-page]:not([hidden])');
+    if (!activePage) return;
+    activePage.querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (!io || rect.top < window.innerHeight + 160) el.classList.add('in');
+      else io.observe(el);
     });
   }
 
@@ -1336,6 +1342,7 @@ var SETTINGS = {
     if (!hash) hash = 'home';
     var page = pages.indexOf(hash) >= 0 ? hash : 'home';
     document.querySelectorAll('[data-page]').forEach(function (el) { el.hidden = el.getAttribute('data-page') !== page; });
+    if (page === 'womens-empowerment' && typeof ensureDkGallery === 'function') ensureDkGallery();
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       if (a.getAttribute('data-nav') === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -1430,12 +1437,19 @@ var SETTINGS = {
     btn.textContent = 'Opening Razorpay...';
     done.hidden = true;
 
-    // Check if Razorpay SDK loaded
+    // Check if Razorpay SDK loaded; if still loading asynchronously, load on demand
     if (typeof Razorpay === 'undefined') {
-      btn.disabled = false;
-      btn.textContent = defaultBtnLabel;
-      err.textContent = 'Payment gateway could not be loaded. Please check your internet connection.';
-      err.hidden = false;
+      btn.textContent = 'Loading Razorpay...';
+      var rzpScript = document.createElement('script');
+      rzpScript.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      rzpScript.onload = function () { $('book-form').dispatchEvent(new Event('submit', { cancelable: true })); };
+      rzpScript.onerror = function () {
+        btn.disabled = false;
+        btn.textContent = defaultBtnLabel;
+        err.textContent = 'Payment gateway could not be loaded. Please check your internet connection.';
+        err.hidden = false;
+      };
+      document.head.appendChild(rzpScript);
       return;
     }
 
@@ -1650,10 +1664,13 @@ var SETTINGS = {
   }
   function closeLb() { lb.hidden = true; lbImg.src = ''; }
 
-  if (dkGrid) {
+  var dkBuilt = false;
+  function ensureDkGallery() {
+    if (dkBuilt || !dkGrid) return;
+    dkBuilt = true;
     DK_PHOTOS.forEach(function (item, i) {
       var fig = document.createElement('figure');
-      fig.className = 'dk-item reveal';
+      fig.className = 'dk-item reveal in';
       fig.style.margin = '0 0 22px';
       fig.tabIndex = 0;
       fig.setAttribute('role', 'button');
@@ -1665,6 +1682,7 @@ var SETTINGS = {
       img.src = item.src;
       img.alt = item.alt;
       img.loading = 'lazy';
+      img.decoding = 'async';
       box.appendChild(img);
 
       var cap = document.createElement('figcaption');
