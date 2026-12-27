@@ -450,7 +450,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
       <div class="grid">
         <div class="card lift reveal"><div class="stepnum">01</div><h3>Choose a time</h3><p>Pick a day and time that is safe and private for you.</p></div>
         <div class="card lift reveal"><div class="stepnum">02</div><h3>Register once</h3><p>A one-time ₹500 registration with a few details about you.</p></div>
-        <div class="card lift reveal"><div class="stepnum">03</div><h3>Meet online</h3><p>We talk one-to-one for 45 to 60 minutes by [VIDEO OR PHONE CALL].</p></div>
+        <div class="card lift reveal"><div class="stepnum">03</div><h3>Meet online</h3><p>We talk one-to-one for 45 to 60 minutes by Google Meet video or phone call.</p></div>
         <div class="card lift reveal"><div class="stepnum">04</div><h3>Continue as you need</h3><p>How often we meet depends on what you need. There is no fixed plan.</p></div>
       </div>
     </div>
@@ -516,7 +516,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
         <h2 style="font-size:36px">Online counselling session</h2>
         <p style="color:var(--body);font-size:17px">A private conversation between you and your counsellor. You choose what to talk about. Together we work toward a clearer understanding of yourself and a stronger footing for daily life.</p>
         <ul style="margin:0;padding-left:20px;color:var(--body);font-size:16px;line-height:1.9">
-          <li>One-to-one, online by [VIDEO OR PHONE CALL]</li>
+          <li>One-to-one, online by Google Meet video or phone call</li>
           <li>45 to 60 minutes</li>
           <li>How often we meet depends on your needs</li>
           <li>Regular reviews of how the counselling is going</li>
@@ -563,7 +563,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
         <div><h3>We get to know each other</h3><p class="small" style="font-size:16px">I explain how I work and how your privacy is protected.</p></div>
         <div><h3>You share as much or as little as you want</h3><p class="small" style="font-size:16px">I will never push you to talk about something you are not ready for.</p></div>
         <div><h3>We agree what would help</h3><p class="small" style="font-size:16px">We name what you hope to gain and how often to meet.</p></div>
-        <div><h3>Prayer is offered, never imposed</h3><p class="small" style="font-size:16px">[CONFIRM: how faith and prayer are part of sessions, and that it is the client's choice]</p></div>
+        <div><h3>Prayer is offered, never imposed</h3><p class="small" style="font-size:16px">Sessions are grounded in Christian faith, and prayer or biblical principles are included only if you wish.</p></div>
       </div>
     </div>
   </div>
@@ -662,10 +662,11 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
           <label for="first-visit" style="cursor:pointer;user-select:none;display:block">
             <strong style="color:var(--ink);font-size:15px">New user / Not registered yet</strong>
             <span style="display:block;font-size:13.5px;color:var(--muted);margin-top:3px">
-              First-time client registration (₹0 testing fee). Uncheck if already registered.
+              First-time client registration (₹500 one-time fee). Uncheck or enter your registered email/phone in Step 3 if you have already registered.
             </span>
           </label>
         </div>
+        <div id="reg-status" class="small" style="margin-top:8px;font-weight:600" hidden></div>
       </div>
 
       <div class="card stack" style="padding:32px;gap:18px">
@@ -1256,6 +1257,61 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
   </div>
 </div>
 
+<!-- ===================== HIDDEN ADMIN VIEW (DORCA MADAM ONLY) ===================== -->
+<div data-page="dorca-admin" hidden>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">Private Counsellor Portal</div>
+      <h1 style="font-size:clamp(32px,4.5vw,50px)">Registered Clients</h1>
+      <p class="lead">Private record of registered clients, session bookings, and one-time registration payments.</p>
+    </div>
+  </section>
+  <div class="wrap tc-wrap">
+    <form id="admin-login-box" class="tc-card stack" style="max-width:460px;margin:0 auto;width:100%;gap:16px">
+      <h2 style="font-size:26px">Admin Sign In</h2>
+      <p class="small">This page is private for Dorca Madam only. Enter your admin password to view client registrations.</p>
+      <div class="field"><label for="admin-pass">Admin Password</label><input id="admin-pass" type="password" autocomplete="current-password" required></div>
+      <div class="error" id="admin-err" role="alert" hidden></div>
+      <button class="btn primary" type="submit" id="admin-login-btn">Unlock Client Records</button>
+    </form>
+
+    <div id="admin-panel" class="stack" style="gap:22px" hidden>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+        <div class="card"><div class="small">Total Records</div><strong id="adm-total" style="font-family:var(--serif);font-size:38px;color:var(--navy)">0</strong></div>
+        <div class="card"><div class="small">Registered Clients (Paid)</div><strong id="adm-reg" style="font-family:var(--serif);font-size:38px;color:var(--gold)">0</strong></div>
+        <div class="card"><div class="small">Total Recorded Amount</div><strong id="adm-amt" style="font-family:var(--serif);font-size:38px;color:var(--navy)">₹0</strong></div>
+      </div>
+
+      <div class="tc-card stack" style="gap:16px">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+          <div class="field" style="flex:1 1 260px;margin:0"><input id="admin-search" type="search" placeholder="Search by name, email, phone, or payment ID…"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button class="btn sm outline" type="button" id="admin-refresh-btn">Refresh</button>
+            <button class="btn sm gold" type="button" id="admin-csv-btn">Export CSV (Excel)</button>
+            <button class="btn sm outline" type="button" id="admin-logout-btn">Lock</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:14.5px;min-width:680px">
+            <thead>
+              <tr style="border-bottom:2px solid var(--line);text-align:left;color:var(--navy)">
+                <th style="padding:10px 8px">Date</th>
+                <th style="padding:10px 8px">Name</th>
+                <th style="padding:10px 8px">Email / Phone</th>
+                <th style="padding:10px 8px">Type</th>
+                <th style="padding:10px 8px">Reg. Paid</th>
+                <th style="padding:10px 8px">Amount</th>
+                <th style="padding:10px 8px">Payment ID</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 </main>
 
 <div class="dk-lightbox" id="dk-lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
@@ -1332,7 +1388,8 @@ var SETTINGS = {
   timeSlots: ['10:00 am', '11:30 am', '2:00 pm', '4:00 pm', '6:00 pm', '7:30 pm'],
   closedDays: [0],
   daysShown: 6,
-  registrationFee: 0,
+  registrationFee: 500,
+  apiUrl: (location.hostname.indexOf('woundedheart') >= 0 ? 'api.php' : 'https://woundedheart.in/api.php'),
   types: [
     { id: 'session', name: 'Online counselling session', meta: 'One-to-one, 45 to 60 minutes', price: 1 },
     { id: 'debrief', name: 'Debrief', meta: 'For everyone involved in an incident', price: 3000 }
@@ -1371,7 +1428,7 @@ var SETTINGS = {
   }
 
   // ---------- page switching ----------
-  var pages = ['home', 'services', 'about', 'womens-empowerment', 'terms', 'privacy', 'intake', 'book'];
+  var pages = ['home', 'services', 'about', 'womens-empowerment', 'terms', 'privacy', 'intake', 'book', 'dorca-admin'];
   function show() {
     var hash = (location.hash || '').slice(1);
     var scrollTarget = hash;
@@ -1450,6 +1507,49 @@ var SETTINGS = {
   }
 
   $('first-visit').addEventListener('change', function (e) { state.first = e.target.checked; render(); });
+
+  // Automatic returning-client registration check on #bk-contact
+  var regCheckTimer = null;
+  function checkRegistrationStatus(raw) {
+    var box = $('reg-status');
+    var v = (raw || '').trim();
+    if (!v || !SETTINGS.apiUrl || (v.indexOf('@') < 0 && v.replace(/\D/g, '').length < 7)) {
+      if (box) box.hidden = true;
+      return;
+    }
+    fetch(SETTINGS.apiUrl + '?action=check&contact=' + encodeURIComponent(v))
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok || !box) return;
+        if (res.registered) {
+          state.first = false;
+          $('first-visit').checked = false;
+          render();
+          box.style.color = '#1B6B3A';
+          box.textContent = '✓ Welcome back' + (res.clientName ? ', ' + res.clientName : '') + '! Your one-time registration is already on record (₹0 registration fee).';
+          box.hidden = false;
+        } else {
+          state.first = true;
+          $('first-visit').checked = true;
+          render();
+          box.style.color = 'var(--muted)';
+          box.textContent = 'New visitor — includes ₹' + SETTINGS.registrationFee + ' one-time registration fee.';
+          box.hidden = false;
+        }
+      })
+      .catch(function () { if (box) box.hidden = true; });
+  }
+  if ($('bk-contact')) {
+    $('bk-contact').addEventListener('input', function () {
+      clearTimeout(regCheckTimer);
+      var val = this.value;
+      regCheckTimer = setTimeout(function () { checkRegistrationStatus(val); }, 450);
+    });
+    $('bk-contact').addEventListener('blur', function () {
+      clearTimeout(regCheckTimer);
+      checkRegistrationStatus(this.value);
+    });
+  }
 
   // "Book a session" / "Request a debrief" buttons preselect the type.
   document.querySelectorAll('[data-type]').forEach(function (a) {
@@ -1569,6 +1669,27 @@ var SETTINGS = {
         };
         if (isEmail) payload._replyto = contact;
 
+        // Save booking & registration record in Namecheap MySQL (non-blocking)
+        if (SETTINGS.apiUrl) {
+          fetch(SETTINGS.apiUrl + '?action=register', {
+            method: 'POST',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: name,
+              email: isEmail ? contact : '',
+              phone: isPhone ? contact : '',
+              contact: contact,
+              registration_paid: state.first ? 1 : 0,
+              amount_paid: totalNum,
+              razorpay_payment_id: paymentId,
+              appointment_type: t.name,
+              requested_time: whenText(),
+              source: 'booking'
+            })
+          }).catch(function () {});
+        }
+
         // Send booking and payment details to admin email (non-blocking)
         if (SETTINGS.bookingEmail) {
           fetch('https://formsubmit.co/ajax/' + encodeURIComponent(SETTINGS.bookingEmail), {
@@ -1670,6 +1791,7 @@ var SETTINGS = {
     $('book-form').reset();
     state.type = SETTINGS.types[0].id; state.day = 0; state.time = null; state.first = true;
     $('first-visit').checked = true;
+    if ($('reg-status')) $('reg-status').hidden = true;
     $('bk-error').hidden = true; $('bk-done').hidden = true;
     $('book-form').hidden = false;
     render();
@@ -2001,6 +2123,94 @@ var SETTINGS = {
       }).catch(function () {});
 
       showIntakeSuccess(clientName, clientEmail, clientPhone, toEmail, gmailHref, waHref);
+    });
+  }
+
+  // ---------- Hidden Admin Portal (#dorca-admin) ----------
+  var adminForm = $('admin-login-box'), adminPass = '';
+  if (adminForm) {
+    var allClients = [];
+    var esc = function (s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    function renderAdminRows(filter) {
+      var tbody = $('admin-tbody');
+      if (!tbody) return;
+      var q = (filter || '').trim().toLowerCase();
+      var rows = allClients.filter(function (c) {
+        if (!q) return true;
+        return (c.name + ' ' + c.email + ' ' + c.phone + ' ' + c.razorpay_payment_id + ' ' + c.appointment_type).toLowerCase().indexOf(q) >= 0;
+      });
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:18px 8px;color:var(--muted);text-align:center">No matching client records found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(function (c) {
+        var contactLine = [c.email, c.phone].filter(Boolean).join(' · ') || '-';
+        var dt = (c.created_at || '').slice(0, 16);
+        return '<tr style="border-bottom:1px solid var(--line)">'
+          + '<td style="padding:10px 8px;white-space:nowrap">' + esc(dt) + '</td>'
+          + '<td style="padding:10px 8px;font-weight:600;color:var(--navy)">' + esc(c.name || '-') + '</td>'
+          + '<td style="padding:10px 8px">' + esc(contactLine) + '</td>'
+          + '<td style="padding:10px 8px">' + esc(c.appointment_type || c.source || '-') + '</td>'
+          + '<td style="padding:10px 8px">' + (Number(c.registration_paid) ? 'Yes' : 'No') + '</td>'
+          + '<td style="padding:10px 8px;font-weight:600">' + rupee(Number(c.amount_paid || 0)) + '</td>'
+          + '<td style="padding:10px 8px;font-family:monospace;font-size:13px">' + esc(c.razorpay_payment_id || '-') + '</td>'
+          + '</tr>';
+      }).join('');
+    }
+    function loadAdminData(pass) {
+      var err = $('admin-err'), btn = $('admin-login-btn');
+      if (err) err.hidden = true;
+      if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
+      fetch(SETTINGS.apiUrl + '?action=admin_list', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pass })
+      })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Unlock Client Records'; }
+        if (!res || !res.ok) {
+          if (err) { err.textContent = (res && res.error) || 'Could not load records.'; err.hidden = false; }
+          return;
+        }
+        adminPass = pass;
+        allClients = res.clients || [];
+        if ($('adm-total')) $('adm-total').textContent = (res.stats && res.stats.total_records) || 0;
+        if ($('adm-reg')) $('adm-reg').textContent = (res.stats && res.stats.total_registered) || 0;
+        if ($('adm-amt')) $('adm-amt').textContent = rupee((res.stats && res.stats.total_amount) || 0);
+        adminForm.hidden = true;
+        $('admin-panel').hidden = false;
+        renderAdminRows($('admin-search') ? $('admin-search').value : '');
+      })
+      .catch(function () {
+        if (btn) { btn.disabled = false; btn.textContent = 'Unlock Client Records'; }
+        if (err) { err.textContent = 'Unable to reach api.php. Upload api.php to Namecheap cPanel first.'; err.hidden = false; }
+      });
+    }
+    adminForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      loadAdminData(($('admin-pass').value || '').trim());
+    });
+    if ($('admin-search')) $('admin-search').addEventListener('input', function () { renderAdminRows(this.value); });
+    if ($('admin-refresh-btn')) $('admin-refresh-btn').addEventListener('click', function () { if (adminPass) loadAdminData(adminPass); });
+    if ($('admin-logout-btn')) $('admin-logout-btn').addEventListener('click', function () {
+      adminPass = ''; allClients = [];
+      if ($('admin-pass')) $('admin-pass').value = '';
+      $('admin-panel').hidden = true;
+      adminForm.hidden = false;
+    });
+    if ($('admin-csv-btn')) $('admin-csv-btn').addEventListener('click', function () {
+      if (!adminPass) return;
+      var f = document.createElement('form');
+      f.method = 'POST';
+      f.action = SETTINGS.apiUrl + '?action=admin_export';
+      f.target = '_blank';
+      var inp = document.createElement('input');
+      inp.type = 'hidden'; inp.name = 'password'; inp.value = adminPass;
+      f.appendChild(inp);
+      document.body.appendChild(f);
+      f.submit();
+      document.body.removeChild(f);
     });
   }
 
