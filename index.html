@@ -291,6 +291,38 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
 .intake-radio-row input{accent-color:var(--navy);width:17px;height:17px;cursor:pointer}
 .intake-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px}
 
+/* Booking Calendar Picker */
+.cal-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border:1.5px solid var(--navy);border-radius:14px;background:linear-gradient(180deg,#fff,#FFFBF0);color:var(--navy);font-weight:600;font-size:16px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
+.cal-btn:hover{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,168,63,.2);transform:translateY(-1px)}
+.cal-btn-left{display:flex;align-items:center;gap:10px}
+.cal-btn-meta{font-size:13.5px;font-weight:600;color:var(--gold);background:var(--gold-soft);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.cal-popup{margin-top:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow-lg)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.cal-head strong{font-family:var(--serif);font-size:24px;color:var(--navy)}
+.cal-nav{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--cream);color:var(--navy);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.cal-nav:hover:not(:disabled){border-color:var(--gold);background:var(--gold-soft)}
+.cal-nav:disabled{opacity:.35;cursor:not-allowed}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:8px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-day{min-height:48px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:14.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px;transition:border-color .15s,background .15s}
+.cal-day span{font-size:10px;font-weight:600;color:#1B6B3A;line-height:1}
+.cal-day:hover:not(:disabled){border-color:var(--gold);background:#FFFBF0}
+.cal-day.selected{background:linear-gradient(135deg,var(--navy-2),var(--navy));border-color:var(--navy);color:#fff}
+.cal-day.selected span{color:var(--gold-2)}
+.cal-day.empty{border:0;background:transparent;cursor:default}
+.cal-day:disabled{background:#F3F1EC;color:#A8AEBA;border-color:#EAE5D8;cursor:not-allowed}
+.cal-day.full span{color:var(--error)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.cal-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.choice.booked{background:#F3F1EC;border-color:#E2DDD0;color:#9BA2AE;cursor:not-allowed;text-decoration:line-through;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 10px}
+.choice.booked span{text-decoration:none;font-size:11px;color:var(--error);font-weight:600}
+@media(max-width:640px){
+  .cal-popup{padding:12px}
+  .cal-day{min-height:42px;font-size:13.5px}
+  .cal-day span{font-size:9px}
+  .cal-btn{flex-wrap:wrap;font-size:15px;padding:12px 14px}
+}
+
 /* Mobile & tablet alignment (desktop untouched) */
 @media(max-width:768px){
   header .wrap{flex-direction:column;align-items:stretch;gap:10px;padding-block:12px}
@@ -683,7 +715,26 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
       <div class="card stack" style="padding:32px;gap:18px">
         <div><div class="step">STEP 2</div><h2 style="font-size:30px">Pick a day and time</h2>
           <div class="small">Times shown in IST (Indian Standard Time). Choose a time when you can speak privately. Your time is a request until I confirm it.</div></div>
-        <div class="choices" id="day-choices"></div>
+        <div>
+          <button type="button" class="cal-btn" id="cal-toggle-btn" aria-expanded="false" aria-controls="cal-popup">
+            <span class="cal-btn-left"><span>📅</span><span id="cal-btn-label">Choose a date</span></span>
+            <span class="cal-btn-meta" id="cal-btn-meta">Open calendar</span>
+          </button>
+          <div class="cal-popup" id="cal-popup" hidden>
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">‹</button>
+              <strong id="cal-month-title"></strong>
+              <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">›</button>
+            </div>
+            <div class="cal-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="cal-legend">
+              <span><i style="background:var(--navy)"></i>Selected</span>
+              <span><i style="background:#fff;border:1px solid var(--line)"></i>Available</span>
+              <span><i style="background:#F3F1EC;border:1px solid #EAE5D8"></i>Closed / Full</span>
+            </div>
+          </div>
+        </div>
         <div class="choices" id="time-choices"></div>
       </div>
 
@@ -1468,14 +1519,124 @@ var SETTINGS = {
   window.addEventListener('hashchange', show);
 
   // ---------- booking ----------
-  var state = { type: SETTINGS.types[0].id, day: 0, time: null, first: true };
   var dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var days = [];
-  var d = new Date();
-  while (days.length < SETTINGS.daysShown) {
-    d.setDate(d.getDate() + 1);
-    if (SETTINGS.closedDays.indexOf(d.getDay()) < 0) days.push(dayNames[d.getDay()] + ' ' + d.getDate() + ' ' + monthNames[d.getMonth()]);
+  var fullMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+  var maxBookDate = new Date(todayStart.getTime()); maxBookDate.setDate(maxBookDate.getDate() + 90);
+  function formatDayLabel(dt) { return dayNames[dt.getDay()] + ' ' + dt.getDate() + ' ' + monthNames[dt.getMonth()]; }
+  function isSlotBooked(dayLabel, slotLabel) { return bookedSlots[dayLabel + ' at ' + slotLabel] === true; }
+  function availableSlotsCount(dt) {
+    if (SETTINGS.closedDays.indexOf(dt.getDay()) >= 0) return 0;
+    var lbl = formatDayLabel(dt), left = 0;
+    SETTINGS.timeSlots.forEach(function (s) { if (!isSlotBooked(lbl, s)) left++; });
+    return left;
+  }
+  function firstAvailableDate() {
+    var cur = new Date(todayStart.getTime());
+    for (var k = 0; k < 90; k++) {
+      cur.setDate(cur.getDate() + 1);
+      if (availableSlotsCount(cur) > 0) return cur;
+    }
+    var fb = new Date(todayStart.getTime()); fb.setDate(fb.getDate() + 1);
+    return fb;
+  }
+  var bookedSlots = {};
+  var initDate = firstAvailableDate();
+  var state = { type: SETTINGS.types[0].id, date: initDate, time: null, first: true };
+  var calYear = initDate.getFullYear(), calMonth = initDate.getMonth();
+
+  function fetchBookedSlots() {
+    if (!SETTINGS.apiUrl) return;
+    fetch(SETTINGS.apiUrl + '?action=booked_slots&_=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok || !Array.isArray(res.slots)) return;
+        bookedSlots = {};
+        res.slots.forEach(function (s) { if (s) bookedSlots[String(s).trim()] = true; });
+        if (state.time !== null && isSlotBooked(formatDayLabel(state.date), SETTINGS.timeSlots[state.time])) {
+          state.time = null;
+        }
+        if (availableSlotsCount(state.date) === 0) {
+          state.date = firstAvailableDate();
+          calYear = state.date.getFullYear();
+          calMonth = state.date.getMonth();
+        }
+        render();
+      })
+      .catch(function () {});
+  }
+
+  function renderCalendar() {
+    var grid = $('cal-grid'), title = $('cal-month-title');
+    if (!grid || !title) return;
+    title.textContent = fullMonths[calMonth] + ' ' + calYear;
+    if ($('cal-prev')) $('cal-prev').disabled = (calYear === todayStart.getFullYear() && calMonth <= todayStart.getMonth());
+    if ($('cal-next')) $('cal-next').disabled = (calYear > maxBookDate.getFullYear() || (calYear === maxBookDate.getFullYear() && calMonth >= maxBookDate.getMonth()));
+    grid.innerHTML = '';
+    var firstOfMonth = new Date(calYear, calMonth, 1);
+    var startDay = firstOfMonth.getDay();
+    var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    for (var e = 0; e < startDay; e++) {
+      var emp = document.createElement('div');
+      emp.className = 'cal-day empty';
+      grid.appendChild(emp);
+    }
+    var selLabel = formatDayLabel(state.date);
+    for (var dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+      (function (dn) {
+        var dt = new Date(calYear, calMonth, dn);
+        var isPast = dt.getTime() <= todayStart.getTime();
+        var isClosed = SETTINGS.closedDays.indexOf(dt.getDay()) >= 0;
+        var isBeyond = dt.getTime() > maxBookDate.getTime();
+        var avail = (!isPast && !isClosed && !isBeyond) ? availableSlotsCount(dt) : 0;
+        var isFull = (!isPast && !isClosed && !isBeyond && avail === 0);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day' + (formatDayLabel(dt) === selLabel ? ' selected' : '') + (isFull ? ' full' : '');
+        btn.textContent = dn;
+        if (isPast || isClosed || isBeyond || isFull) {
+          btn.disabled = true;
+          if (isFull) { var spF = document.createElement('span'); spF.textContent = 'Full'; btn.appendChild(spF); }
+        } else {
+          var sp = document.createElement('span');
+          sp.textContent = avail < SETTINGS.timeSlots.length ? (avail + ' left') : (avail + ' slots');
+          btn.appendChild(sp);
+          btn.addEventListener('click', function () {
+            state.date = dt;
+            state.time = null;
+            $('bk-error').hidden = true;
+            $('bk-done').hidden = true;
+            $('cal-popup').hidden = true;
+            $('cal-toggle-btn').setAttribute('aria-expanded', 'false');
+            render();
+          });
+        }
+        grid.appendChild(btn);
+      })(dayNum);
+    }
+  }
+
+  if ($('cal-toggle-btn')) {
+    $('cal-toggle-btn').addEventListener('click', function () {
+      var pop = $('cal-popup');
+      var open = pop.hidden;
+      pop.hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { renderCalendar(); fetchBookedSlots(); }
+    });
+  }
+  if ($('cal-prev')) {
+    $('cal-prev').addEventListener('click', function () {
+      calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCalendar();
+    });
+  }
+  if ($('cal-next')) {
+    $('cal-next').addEventListener('click', function () {
+      calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    });
   }
 
   function buttons(box, items, isOn, onPick, big) {
@@ -1496,12 +1657,34 @@ var SETTINGS = {
   }
 
   function chosenType() { return SETTINGS.types.filter(function (t) { return t.id === state.type; })[0]; }
-  function whenText() { return days[state.day] + (state.time === null ? ', time not chosen yet' : ' at ' + SETTINGS.timeSlots[state.time]); }
+  function whenText() { return formatDayLabel(state.date) + (state.time === null ? ', time not chosen yet' : ' at ' + SETTINGS.timeSlots[state.time]); }
 
   function render() {
     buttons($('type-choices'), SETTINGS.types, function (t) { return t.id === state.type; }, function (t) { state.type = t.id; }, true);
-    buttons($('day-choices'), days, function (x, i) { return i === state.day; }, function (x, i) { state.day = i; });
-    buttons($('time-choices'), SETTINGS.timeSlots, function (x, i) { return i === state.time; }, function (x, i) { state.time = i; $('bk-error').hidden = true; });
+    var curLabel = formatDayLabel(state.date);
+    var availCount = availableSlotsCount(state.date);
+    if ($('cal-btn-label')) $('cal-btn-label').textContent = curLabel;
+    if ($('cal-btn-meta')) $('cal-btn-meta').textContent = availCount + ' slot' + (availCount === 1 ? '' : 's') + ' available · Change';
+    if ($('cal-popup') && !$('cal-popup').hidden) renderCalendar();
+
+    var timeBox = $('time-choices');
+    timeBox.innerHTML = '';
+    SETTINGS.timeSlots.forEach(function (slot, i) {
+      var taken = isSlotBooked(curLabel, slot);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice' + (taken ? ' booked' : '');
+      b.disabled = taken;
+      b.setAttribute('aria-pressed', (!taken && i === state.time) ? 'true' : 'false');
+      b.appendChild(document.createTextNode(slot));
+      if (taken) {
+        var sp = document.createElement('span'); sp.textContent = 'Booked'; b.appendChild(sp);
+      } else {
+        b.addEventListener('click', function () { state.time = i; $('bk-error').hidden = true; $('bk-done').hidden = true; render(); });
+      }
+      timeBox.appendChild(b);
+    });
+
     var t = chosenType();
     $('sum-type').textContent = t.name;
     $('sum-type2').textContent = t.name;
@@ -1574,7 +1757,8 @@ var SETTINGS = {
     var problem = '';
     var isValidEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v); };
     var isValidPhone = function (v) { var d = v.replace(/\D/g, ''); return /^\+?[\d\s\-()]+$/.test(v) && d.length >= 10 && d.length <= 15; };
-    if (state.time === null) problem = 'Choose a time in step 2.';
+    if (state.time === null) problem = 'Choose an available time in step 2.';
+    else if (isSlotBooked(formatDayLabel(state.date), SETTINGS.timeSlots[state.time])) problem = 'That time slot is already booked. Please choose another available time.';
     else if (!name) problem = 'Enter the name you would like me to use.';
     else if (!contact) problem = 'Enter an email or phone number so I can confirm your time.';
     else if (contact.indexOf('@') >= 0 ? !isValidEmail(contact) : !isValidPhone(contact)) problem = 'Enter a valid email address (e.g. name@example.com) or 10–15 digit phone number.';
@@ -1679,6 +1863,9 @@ var SETTINGS = {
           'Reply to Client via WhatsApp (Pre-filled Meet Template)': replyTools.replyWa || 'Client used email only'
         };
         if (isEmail) payload._replyto = contact;
+
+        // Immediately mark this slot as booked so nobody else can pick it
+        bookedSlots[whenText()] = true;
 
         // Save booking & registration record in Namecheap MySQL (non-blocking)
         if (SETTINGS.apiUrl) {
@@ -1800,7 +1987,8 @@ var SETTINGS = {
     $('bk-success').hidden = true;
     // restore a fresh form
     $('book-form').reset();
-    state.type = SETTINGS.types[0].id; state.day = 0; state.time = null; state.first = true;
+    state.type = SETTINGS.types[0].id; state.date = firstAvailableDate(); calYear = state.date.getFullYear(); calMonth = state.date.getMonth(); state.time = null; state.first = true;
+    fetchBookedSlots();
     $('first-visit').checked = true;
     if ($('reg-status')) $('reg-status').hidden = true;
     $('bk-error').hidden = true; $('bk-done').hidden = true;
@@ -2230,6 +2418,7 @@ var SETTINGS = {
 
   render();
   show();
+  fetchBookedSlots();
 })();
 </script>
 </body>
