@@ -199,7 +199,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
 .success .summary div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
 .success .bar{height:5px;border-radius:3px;background:var(--line);margin:28px auto 8px;max-width:420px;overflow:hidden}
 .success .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));transform-origin:left}
-.success .bar i.run{animation:drain 10s linear forwards}
+.success .bar i.run{animation:drain 60s linear forwards}
 .success .count{font-size:14px;color:var(--muted);margin-bottom:22px}
 @keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
@@ -1135,7 +1135,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
           <div class="field"><label for="in-spouse">If married, spouse's name</label><input id="in-spouse" type="text"></div>
           <div class="field"><label for="in-spouse-job">Spouse's occupation</label><input id="in-spouse-job" type="text"></div>
         </div>
-        <div class="field"><label for="in-children">Children (names and ages, if applicable)</label><input id="in-children" type="text"></div>
+        <div class="field" id="dep-children" hidden><label for="in-children">Children (names and ages, if applicable)</label><input id="in-children" type="text"></div>
       </div>
 
       <div class="tc-card stack" style="gap:16px">
@@ -1144,7 +1144,7 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
           <div class="field"><label for="in-student">Are you a current student?</label><select id="in-student"><option value="">Select…</option><option>No</option><option>Yes</option></select></div>
           <div class="field" id="dep-student" hidden><label for="in-school">School name (if applicable)</label><input id="in-school" type="text"></div>
           <div class="field"><label for="in-edu">Highest degree or years of schooling</label><input id="in-edu" type="text"></div>
-          <div class="field"><label for="in-job">Current occupation</label><input id="in-job" type="text"></div>
+          <div class="field" id="dep-occupation"><label for="in-job">Current occupation</label><input id="in-job" type="text"></div>
         </div>
       </div>
 
@@ -1784,7 +1784,7 @@ var SETTINGS = {
     });
     $('book-form').hidden = true;
     $('bk-success').hidden = false;
-    var left = 10;
+    var left = 60;
     $('bk-count').textContent = 'Returning to the booking form in ' + left + ' seconds';
     var bar = $('bk-bar'); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1792,7 +1792,7 @@ var SETTINGS = {
     tickTimer = setInterval(function () {
       left--; if (left > 0) $('bk-count').textContent = 'Returning to the booking form in ' + left + ' second' + (left === 1 ? '' : 's');
     }, 1000);
-    successTimer = setTimeout(closeSuccess, 10000);
+    successTimer = setTimeout(closeSuccess, 60000);
     $('bk-done-btn').focus({ preventScroll: true });
   }
   function closeSuccess() {
@@ -1916,8 +1916,11 @@ var SETTINGS = {
       }
     };
     var syncIntakeDependencies = function () {
-      toggleDep('dep-married', radio('in-marital') === 'Married');
+      var marital = radio('in-marital');
+      toggleDep('dep-married', marital === 'Married');
+      toggleDep('dep-children', marital === 'Married' || marital === 'Divorced' || marital === 'Separated' || marital === 'Widowed');
       toggleDep('dep-student', val('in-student') === 'Yes');
+      toggleDep('dep-occupation', val('in-student') !== 'Yes');
       var prevYes = val('in-prev') === 'Yes';
       toggleDep('dep-prev-when', prevYes);
       toggleDep('dep-prev', prevYes);
@@ -1975,7 +1978,7 @@ var SETTINGS = {
       syncIntakeDependencies();
       intakeForm.hidden = true;
       $('in-success').hidden = false;
-      var left = 10;
+      var left = 60;
       $('in-count').textContent = 'Returning to a fresh intake form in ' + left + ' seconds';
       var bar = $('in-bar'); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1983,7 +1986,7 @@ var SETTINGS = {
       inTickTimer = setInterval(function () {
         left--; if (left > 0) $('in-count').textContent = 'Returning to a fresh intake form in ' + left + ' second' + (left === 1 ? '' : 's');
       }, 1000);
-      inSuccessTimer = setTimeout(closeIntakeSuccess, 10000);
+      inSuccessTimer = setTimeout(closeIntakeSuccess, 60000);
       if ($('in-done-btn')) $('in-done-btn').focus({ preventScroll: true });
     }
 
