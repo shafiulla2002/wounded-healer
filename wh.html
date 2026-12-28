@@ -285,10 +285,11 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
   .tc-card,.tc-sig-card,.tc-disclaimer{box-shadow:none;break-inside:avoid}
 }
 /* Intake Form */
-.intake-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+#intake-form .field,.tc-card .field{flex:none}
+.intake-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:start}
 .intake-radio-row{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:6px}
 .intake-radio-row label{display:inline-flex;align-items:center;gap:7px;font-size:15.5px;color:var(--ink);font-weight:400;cursor:pointer}
-.intake-radio-row input{accent-color:var(--navy);width:17px;height:17px;cursor:pointer}
+.field .intake-radio-row input,.intake-radio-row input{accent-color:var(--navy);width:17px;height:17px;min-height:17px;padding:0;border:0;border-radius:50%;flex:none;cursor:pointer;box-shadow:none}
 .intake-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px}
 
 /* Booking Calendar Picker */
