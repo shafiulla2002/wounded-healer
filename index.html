@@ -672,12 +672,12 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
       <div class="card stack" style="padding:32px;gap:18px">
         <div><div class="step">STEP 1</div><h2 style="font-size:30px">What would you like to book?</h2></div>
         <div class="choices" id="type-choices"></div>
-        <div class="check" style="background:rgba(16,40,79,0.03);padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin-top:14px">
-          <input type="checkbox" id="first-visit" checked>
-          <label for="first-visit" style="cursor:pointer;user-select:none;display:block">
-            <strong style="color:var(--ink);font-size:15px">New user / Not registered yet</strong>
+        <div class="check" id="first-visit-box" style="background:rgba(16,40,79,0.03);padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin-top:14px;cursor:pointer">
+          <input type="checkbox" id="first-visit" checked disabled>
+          <label for="first-visit" style="user-select:none;display:block;cursor:pointer">
+            <strong style="color:var(--ink);font-size:15px">New user / First-time registration (auto-verified)</strong>
             <span style="display:block;font-size:13.5px;color:var(--muted);margin-top:3px">
-              First-time client registration (₹500 one-time fee). Uncheck or enter your registered email/phone in Step 3 if you have already registered.
+              Automatically verified from your email or phone in Step 3. First-time visitors pay the ₹500 one-time fee; returning clients pay ₹0.
             </span>
           </label>
         </div>
@@ -1646,37 +1646,63 @@ var SETTINGS = {
     }
   }
 
-  $('first-visit').addEventListener('change', function (e) { state.first = e.target.checked; render(); });
-
-  var regCheckTimer = null;
-  function checkRegistrationStatus(raw) {
+  var regState = 'unknown', regVerifiedContact = '', regCheckTimer = null;
+  function showRegNotice(msg, color) {
     var box = $('reg-status');
+    if (!box) return;
+    box.style.color = color || 'var(--muted)';
+    box.textContent = msg;
+    box.hidden = false;
+  }
+  function applyRegState(registered, clientName, contactVal) {
+    var fv = $('first-visit');
+    regVerifiedContact = (contactVal || '').trim().toLowerCase();
+    if (registered) {
+      regState = 'returning';
+      state.first = false;
+      fv.checked = false;
+      fv.disabled = true;
+      showRegNotice('✓ Welcome back' + (clientName ? ', ' + clientName : '') + '! You are already registered — ₹0 registration fee (locked).', '#1B6B3A');
+    } else {
+      regState = 'new';
+      state.first = true;
+      fv.checked = true;
+      fv.disabled = true;
+      showRegNotice('New visitor — ₹' + SETTINGS.registrationFee + ' one-time registration fee is required and locked.', '#8A5A00');
+    }
+    render();
+  }
+  if ($('first-visit-box')) {
+    $('first-visit-box').addEventListener('click', function (e) {
+      e.preventDefault();
+      if (regState === 'returning') {
+        showRegNotice('You are already registered — you cannot check the registration fee again. You only pay the session fee.', '#1B6B3A');
+      } else if (regState === 'new') {
+        showRegNotice('First-time visitors must pay the ₹' + SETTINGS.registrationFee + ' one-time registration fee — this box cannot be unchecked.', '#9A2A12');
+      } else {
+        showRegNotice('Enter your email or phone number in Step 3 to automatically verify your registration status.', 'var(--navy)');
+      }
+    });
+  }
+  $('first-visit').addEventListener('change', function () {
+    this.checked = state.first;
+  });
+
+  function checkRegistrationStatus(raw) {
     var v = (raw || '').trim();
     if (!v || !SETTINGS.apiUrl || (v.indexOf('@') < 0 && v.replace(/\D/g, '').length < 7)) {
-      if (box) box.hidden = true;
+      regState = 'unknown';
+      regVerifiedContact = '';
+      if ($('reg-status')) $('reg-status').hidden = true;
       return;
     }
-    fetch(SETTINGS.apiUrl + '?action=check&contact=' + encodeURIComponent(v))
+    fetch(SETTINGS.apiUrl + '?action=check&contact=' + encodeURIComponent(v) + '&_=' + Date.now())
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        if (!res || !res.ok || !box) return;
-        if (res.registered) {
-          state.first = false;
-          $('first-visit').checked = false;
-          render();
-          box.style.color = '#1B6B3A';
-          box.textContent = '✓ Welcome back' + (res.clientName ? ', ' + res.clientName : '') + '! Your one-time registration is already on record (₹0 registration fee).';
-          box.hidden = false;
-        } else {
-          state.first = true;
-          $('first-visit').checked = true;
-          render();
-          box.style.color = 'var(--muted)';
-          box.textContent = 'New visitor — includes ₹' + SETTINGS.registrationFee + ' one-time registration fee.';
-          box.hidden = false;
-        }
+        if (!res || !res.ok) return;
+        applyRegState(!!res.registered, res.clientName || '', v);
       })
-      .catch(function () { if (box) box.hidden = true; });
+      .catch(function () {});
   }
   if ($('bk-contact')) {
     $('bk-contact').addEventListener('input', function () {
@@ -1712,12 +1738,62 @@ var SETTINGS = {
 
     if (SETTINGS.bookingLink) { window.location.href = SETTINGS.bookingLink; return; }
 
+    var btn = $('bk-submit-btn') || e.target.querySelector('button[type="submit"]');
+    var normalizedContact = contact.toLowerCase();
+
+    if (SETTINGS.apiUrl && regVerifiedContact !== normalizedContact) {
+      btn.disabled = true;
+      btn.textContent = 'Verifying registration…';
+      fetch(SETTINGS.apiUrl + '?action=check&contact=' + encodeURIComponent(contact) + '&_=' + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          btn.disabled = false;
+          if (res && res.ok) {
+            var prevFirst = state.first;
+            applyRegState(!!res.registered, res.clientName || '', contact);
+            if (!res.registered && !prevFirst) {
+              err.textContent = 'This email/phone is not registered yet. The ₹' + SETTINGS.registrationFee + ' one-time registration fee is required and has been applied — please click Register & Pay to continue.';
+              err.hidden = false;
+              return;
+            }
+            if (res.registered && prevFirst) {
+              done.textContent = 'Welcome back' + (res.clientName ? ', ' + res.clientName : '') + '! This email/phone is already registered — the ₹' + SETTINGS.registrationFee + ' registration fee has been waived. Please click Pay & Book to continue.';
+              done.hidden = false;
+              return;
+            }
+          }
+          $('book-form').dispatchEvent(new Event('submit', { cancelable: true }));
+        })
+        .catch(function () {
+          btn.disabled = false;
+          regVerifiedContact = normalizedContact;
+          $('book-form').dispatchEvent(new Event('submit', { cancelable: true }));
+        });
+      return;
+    }
+
+    if (regState === 'new' && !state.first) {
+      state.first = true;
+      $('first-visit').checked = true;
+      render();
+      err.textContent = 'First-time visitors must pay the ₹' + SETTINGS.registrationFee + ' one-time registration fee.';
+      err.hidden = false;
+      return;
+    }
+    if (regState === 'returning' && state.first) {
+      state.first = false;
+      $('first-visit').checked = false;
+      render();
+      done.textContent = 'You are already registered — the ₹' + SETTINGS.registrationFee + ' registration fee has been removed.';
+      done.hidden = false;
+      return;
+    }
+
     var t = chosenType();
     var totalNum = t.price + (state.first ? SETTINGS.registrationFee : 0);
     var totalFormatted = rupee(totalNum);
     var defaultBtnLabel = (state.first ? 'Register & Pay ' : 'Pay & Book ') + totalFormatted;
 
-    var btn = $('bk-submit-btn') || e.target.querySelector('button[type="submit"]');
     btn.disabled = true;
     btn.textContent = 'Opening Razorpay...';
     done.hidden = true;
@@ -1925,8 +2001,10 @@ var SETTINGS = {
     $('bk-success').hidden = true;
     $('book-form').reset();
     state.type = SETTINGS.types[0].id; state.date = firstAvailableDate(); calYear = state.date.getFullYear(); calMonth = state.date.getMonth(); state.time = null; state.first = true;
+    regState = 'unknown'; regVerifiedContact = '';
     fetchBookedSlots();
     $('first-visit').checked = true;
+    $('first-visit').disabled = true;
     if ($('reg-status')) $('reg-status').hidden = true;
     $('bk-error').hidden = true; $('bk-done').hidden = true;
     $('book-form').hidden = false;
