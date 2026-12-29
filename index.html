@@ -672,12 +672,12 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
       <div class="card stack" style="padding:32px;gap:18px">
         <div><div class="step">STEP 1</div><h2 style="font-size:30px">What would you like to book?</h2></div>
         <div class="choices" id="type-choices"></div>
-        <div class="check" id="first-visit-box" style="background:rgba(16,40,79,0.03);padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin-top:14px;cursor:pointer">
-          <input type="checkbox" id="first-visit" checked disabled>
+        <div class="check" id="first-visit-box" style="background:rgba(16,40,79,0.03);padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin-top:14px">
+          <input type="checkbox" id="first-visit" checked>
           <label for="first-visit" style="user-select:none;display:block;cursor:pointer">
-            <strong style="color:var(--ink);font-size:15px">New user / First-time registration (auto-verified)</strong>
+            <strong style="color:var(--ink);font-size:15px">New user / First-time registration (₹500 one-time fee)</strong>
             <span style="display:block;font-size:13.5px;color:var(--muted);margin-top:3px">
-              Automatically verified from your email or phone in Step 3. First-time visitors pay the ₹500 one-time fee; returning clients pay ₹0.
+              Uncheck if you have already registered. Your email or phone in Step 3 will be verified automatically before payment.
             </span>
           </label>
         </div>
@@ -1336,6 +1336,19 @@ footer .fbottom .wrap{display:flex;justify-content:space-between;align-items:cen
 
 </main>
 
+<div class="dk-lightbox" id="reg-modal" role="dialog" aria-modal="true" aria-labelledby="reg-modal-title" hidden style="z-index:120">
+  <div class="card stack" style="position:relative;max-width:460px;width:100%;padding:32px 28px;border:2px solid var(--gold);background:linear-gradient(180deg,#fff,#FFFBF0);text-align:center;gap:14px">
+    <button type="button" class="success-close" id="reg-modal-close" aria-label="Close notice">✕</button>
+    <div style="width:58px;height:58px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);font-size:26px;font-weight:700" id="reg-modal-icon">!</div>
+    <h2 id="reg-modal-title" style="font-size:28px;margin:0">First-Time Registration Required</h2>
+    <p id="reg-modal-text" style="font-size:16px;color:var(--body);margin:0"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px">
+      <button type="button" class="btn primary sm" id="reg-modal-action">Add ₹500 Fee</button>
+      <button type="button" class="btn outline sm" id="reg-modal-dismiss">Close</button>
+    </div>
+  </div>
+</div>
+
 <div class="dk-lightbox" id="dk-lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
   <button type="button" class="dk-lb-close" id="dk-lb-close" aria-label="Close photograph viewer">✕</button>
   <button type="button" class="dk-lb-btn dk-lb-prev" id="dk-lb-prev" aria-label="Previous photograph">‹</button>
@@ -1646,7 +1659,7 @@ var SETTINGS = {
     }
   }
 
-  var regState = 'unknown', regVerifiedContact = '', regCheckTimer = null;
+  var regState = 'unknown', regVerifiedContact = '', regCheckTimer = null, regModalMode = '';
   function showRegNotice(msg, color) {
     var box = $('reg-status');
     if (!box) return;
@@ -1654,38 +1667,65 @@ var SETTINGS = {
     box.textContent = msg;
     box.hidden = false;
   }
+  function openRegModal(mode, clientName) {
+    regModalMode = mode;
+    var modal = $('reg-modal');
+    if (!modal) return;
+    if (mode === 'new') {
+      $('reg-modal-icon').textContent = '!';
+      $('reg-modal-icon').style.background = 'var(--gold-soft)';
+      $('reg-modal-icon').style.color = 'var(--gold)';
+      $('reg-modal-title').textContent = 'First-Time Registration Required';
+      $('reg-modal-text').textContent = 'This email or phone number has not been registered yet. First-time visitors need to pay the one-time ₹' + SETTINGS.registrationFee + ' registration fee along with the session fee.';
+      $('reg-modal-action').textContent = 'Add ₹' + SETTINGS.registrationFee + ' Fee & Continue';
+    } else {
+      $('reg-modal-icon').textContent = '✓';
+      $('reg-modal-icon').style.background = '#E8F6EE';
+      $('reg-modal-icon').style.color = '#1B6B3A';
+      $('reg-modal-title').textContent = 'Already Registered';
+      $('reg-modal-text').textContent = 'Welcome back' + (clientName ? ', ' + clientName : '') + '! This email or phone number is already registered, so you do not need to pay the ₹' + SETTINGS.registrationFee + ' registration fee again.';
+      $('reg-modal-action').textContent = 'Remove ₹' + SETTINGS.registrationFee + ' Fee & Continue';
+    }
+    modal.hidden = false;
+    $('reg-modal-action').focus();
+  }
+  function closeRegModal() { if ($('reg-modal')) $('reg-modal').hidden = true; }
+  if ($('reg-modal-close')) $('reg-modal-close').addEventListener('click', closeRegModal);
+  if ($('reg-modal-dismiss')) $('reg-modal-dismiss').addEventListener('click', closeRegModal);
+  if ($('reg-modal')) $('reg-modal').addEventListener('click', function (e) { if (e.target === this) closeRegModal(); });
+  if ($('reg-modal-action')) {
+    $('reg-modal-action').addEventListener('click', function () {
+      if (regModalMode === 'new') {
+        state.first = true;
+        $('first-visit').checked = true;
+        showRegNotice('First-time visitor — ₹' + SETTINGS.registrationFee + ' one-time registration fee added.', '#8A5A00');
+      } else {
+        state.first = false;
+        $('first-visit').checked = false;
+        showRegNotice('✓ Returning client — ₹0 registration fee applied.', '#1B6B3A');
+      }
+      render();
+      closeRegModal();
+    });
+  }
+
   function applyRegState(registered, clientName, contactVal) {
-    var fv = $('first-visit');
     regVerifiedContact = (contactVal || '').trim().toLowerCase();
     if (registered) {
       regState = 'returning';
-      state.first = false;
-      fv.checked = false;
-      fv.disabled = true;
-      showRegNotice('✓ Welcome back' + (clientName ? ', ' + clientName : '') + '! You are already registered — ₹0 registration fee (locked).', '#1B6B3A');
+      showRegNotice('✓ Welcome back' + (clientName ? ', ' + clientName : '') + '! You are already registered — no need to pay the ₹' + SETTINGS.registrationFee + ' registration fee.', '#1B6B3A');
     } else {
       regState = 'new';
-      state.first = true;
-      fv.checked = true;
-      fv.disabled = true;
-      showRegNotice('New visitor — ₹' + SETTINGS.registrationFee + ' one-time registration fee is required and locked.', '#8A5A00');
+      showRegNotice('New visitor — ₹' + SETTINGS.registrationFee + ' one-time registration fee applies for your first visit.', '#8A5A00');
     }
     render();
   }
-  if ($('first-visit-box')) {
-    $('first-visit-box').addEventListener('click', function (e) {
-      e.preventDefault();
-      if (regState === 'returning') {
-        showRegNotice('You are already registered — you cannot check the registration fee again. You only pay the session fee.', '#1B6B3A');
-      } else if (regState === 'new') {
-        showRegNotice('First-time visitors must pay the ₹' + SETTINGS.registrationFee + ' one-time registration fee — this box cannot be unchecked.', '#9A2A12');
-      } else {
-        showRegNotice('Enter your email or phone number in Step 3 to automatically verify your registration status.', 'var(--navy)');
-      }
-    });
-  }
-  $('first-visit').addEventListener('change', function () {
-    this.checked = state.first;
+
+  $('first-visit').addEventListener('change', function (e) {
+    state.first = e.target.checked;
+    $('bk-error').hidden = true;
+    $('bk-done').hidden = true;
+    render();
   });
 
   function checkRegistrationStatus(raw) {
@@ -1701,6 +1741,11 @@ var SETTINGS = {
       .then(function (res) {
         if (!res || !res.ok) return;
         applyRegState(!!res.registered, res.clientName || '', v);
+        if (res.registered && state.first) {
+          state.first = false;
+          $('first-visit').checked = false;
+          render();
+        }
       })
       .catch(function () {});
   }
@@ -1749,16 +1794,13 @@ var SETTINGS = {
         .then(function (res) {
           btn.disabled = false;
           if (res && res.ok) {
-            var prevFirst = state.first;
             applyRegState(!!res.registered, res.clientName || '', contact);
-            if (!res.registered && !prevFirst) {
-              err.textContent = 'This email/phone is not registered yet. The ₹' + SETTINGS.registrationFee + ' one-time registration fee is required and has been applied — please click Register & Pay to continue.';
-              err.hidden = false;
+            if (!res.registered && !state.first) {
+              openRegModal('new', '');
               return;
             }
-            if (res.registered && prevFirst) {
-              done.textContent = 'Welcome back' + (res.clientName ? ', ' + res.clientName : '') + '! This email/phone is already registered — the ₹' + SETTINGS.registrationFee + ' registration fee has been waived. Please click Pay & Book to continue.';
-              done.hidden = false;
+            if (res.registered && state.first) {
+              openRegModal('returning', res.clientName || '');
               return;
             }
           }
@@ -1773,19 +1815,11 @@ var SETTINGS = {
     }
 
     if (regState === 'new' && !state.first) {
-      state.first = true;
-      $('first-visit').checked = true;
-      render();
-      err.textContent = 'First-time visitors must pay the ₹' + SETTINGS.registrationFee + ' one-time registration fee.';
-      err.hidden = false;
+      openRegModal('new', '');
       return;
     }
     if (regState === 'returning' && state.first) {
-      state.first = false;
-      $('first-visit').checked = false;
-      render();
-      done.textContent = 'You are already registered — the ₹' + SETTINGS.registrationFee + ' registration fee has been removed.';
-      done.hidden = false;
+      openRegModal('returning', '');
       return;
     }
 
@@ -2004,7 +2038,7 @@ var SETTINGS = {
     regState = 'unknown'; regVerifiedContact = '';
     fetchBookedSlots();
     $('first-visit').checked = true;
-    $('first-visit').disabled = true;
+    $('first-visit').disabled = false;
     if ($('reg-status')) $('reg-status').hidden = true;
     $('bk-error').hidden = true; $('bk-done').hidden = true;
     $('book-form').hidden = false;
